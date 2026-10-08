@@ -13,3 +13,5 @@
 主要使用 **Swift / SwiftUI · Kotlin · TypeScript**。
 
 [探索更多項目 →](https://github.com/siumiu1968?tab=repositories)
+
+<img src="https://github.com/poteto/poteto/blob/master/nice.gif?raw=true" alt="Rick Astley 跳舞 GIF" width="100%">
