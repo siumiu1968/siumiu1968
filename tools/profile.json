@@ -134,7 +134,8 @@
       "stars": 1,
       "badge": "最新",
       "text": "在瀏覽器即時將動畫提升至 4K，再轉換為 HDR。\nApple M5 Max 上每焦耳多處理 32% 畫格。",
-      "url": "https://github.com/siumiu1968/AniLuma4K"
+      "url": "https://github.com/siumiu1968/AniLuma4K",
+      "scene": "r-blue"
     },
     {
       "id": "lidpulse",
@@ -146,7 +147,8 @@
       "version": "v1.2.1",
       "stars": 3,
       "text": "控制 MacBook Pro 背面發光的 Apple 標誌：\n呼吸、隨音樂跳動，或作為 AI 助手的狀態燈。",
-      "url": "https://github.com/siumiu1968/LidPulse"
+      "url": "https://github.com/siumiu1968/LidPulse",
+      "scene": "r-rain-blue"
     },
     {
       "id": "codex-accounts",
@@ -158,7 +160,8 @@
       "version": "v4.0.2",
       "stars": 8,
       "text": "在 Mac 上同時使用多個 Codex 帳戶：獨立視窗、\n每分鐘更新額度、用量分析與 13 款主題。",
-      "url": "https://github.com/siumiu1968/codex-accounts"
+      "url": "https://github.com/siumiu1968/codex-accounts",
+      "scene": "p-codex"
     },
     {
       "id": "anime-tv",
@@ -170,7 +173,8 @@
       "version": "v3.3.7",
       "stars": 23,
       "text": "為遙控器設計的電視動漫 App：中文搜尋、\n追番時間表，一鍵跳過片頭片尾。",
-      "url": "https://github.com/siumiu1968/AulamaAnime_TV"
+      "url": "https://github.com/siumiu1968/AulamaAnime_TV",
+      "scene": "r-sunset"
     },
     {
       "id": "aulama-tv",
@@ -182,7 +186,8 @@
       "version": "v2.8.0",
       "stars": 6,
       "text": "電視直播播放器：智能選線、節目表同步，\n英文直播更提供即時字幕。",
-      "url": "https://github.com/siumiu1968/Aulama_TV"
+      "url": "https://github.com/siumiu1968/Aulama_TV",
+      "scene": "r-golden"
     },
     {
       "id": "transcomic",
@@ -192,7 +197,8 @@
       "language": "TypeScript",
       "where": "Web",
       "text": "漫畫翻譯工作台：以 OCR 擷取對白、AI 翻譯、\n自動嵌字，手機與電腦皆可閱讀。",
-      "url": "https://github.com/siumiu1968/transcomic"
+      "url": "https://github.com/siumiu1968/transcomic",
+      "scene": "p-studio"
     }
   ],
   "timelineTitle": "2026  ·  這一年的作品",
@@ -380,5 +386,17 @@
         "#d97757"
       ]
     ]
-  ]
+  ],
+  "speaker": "siumiu1968",
+  "titles": {
+    "products": "Aulama 產品",
+    "repos": "開源作品",
+    "year": "2026 年",
+    "stack": "常用工具",
+    "contact": "聯絡我"
+  },
+  "farewell": {
+    "title": "感謝你的到訪",
+    "line": "歡迎到 aulama.org 看看我的作品"
+  }
 }
