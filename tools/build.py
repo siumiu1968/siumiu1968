@@ -8,7 +8,7 @@ The folder holds aulama-fredoka.ttf and resource-han-rounded-hk-heavy.ttf (both 
 profile.json, and scenes/*.webp (the home page's scene pictures, cropped). Every picture carries its own fonts and
 images, so nothing is fetched when the page is shown. The product cards in assets/demos are recorded separately.
 """
-import base64, html, io, json, math, os, random, subprocess, sys, tempfile
+import base64, html, io, json, math, os, random, re, subprocess, sys, tempfile
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
@@ -78,6 +78,14 @@ def icon(name, size=176):
             uri = "data:image/png;base64," + base64.b64encode(open(small, "rb").read()).decode()
     CACHE[key] = uri
     return uri
+
+def inline(name, x, y, width, tag):
+    """An SVG from the source folder drawn in place, so it stays sharp at any size. `tag` keeps its ids apart from the picture's."""
+    art = open(os.path.join(SRC, name), encoding="utf-8").read()
+    box = [float(v) for v in re.search(r'viewBox="([^"]+)"', art).group(1).split()]
+    inner = re.sub(r"\s*\n\s*", "", art[art.index(">") + 1:art.rindex("</svg>")])
+    inner = re.sub(r'(\bid="|url\(#)([\w-]+)', r"\g<1>%s-\2" % tag, inner)
+    return '<svg x="%g" y="%g" width="%g" height="%.2f" viewBox="%s">%s</svg>' % (x, y, width, width * box[3] / box[2], " ".join("%g" % v for v in box), inner)
 
 def scene(name):
     """One of the home page's scenes, already cropped and compressed (src/scenes)."""
@@ -440,11 +448,15 @@ def farewell():
     body.append('<g clip-path="url(#c)"><image class="kb" href="%s" xlink:href="%s" x="-14" y="-10" width="1308" height="400" preserveAspectRatio="xMidYMid slice"/>' % ((scene("night"),) * 2))
     body.append('<rect width="%d" height="%d" fill="#0a1033" fill-opacity=".25"/>' % (w, h))
     body.append(sparkles(rng, [(rng.uniform(30, 1250), rng.uniform(16, 170)) for _ in range(22)], (0.25, 0.6)))
-    body.append('<circle class="pulse" cx="640" cy="118" r="70" fill="url(#glow)"/>')
-    body.append('<image class="bob" href="%s" xlink:href="%s" x="602" y="80" width="76" height="76"/>' % ((icon("aulama-mark.png", 152),) * 2))
+    # The brand logo, with its letters in white as aulama.org sets them on dark pictures.
+    wide = 384
+    left, high = 640 - wide / 2, 70
+    body.append('<circle class="pulse" cx="%g" cy="%g" r="74" fill="url(#glow)"/>' % (left + wide * 0.116, high + wide * 0.104))
     body.append('<text class="h" x="640" y="232" font-size="58" fill="#fff" text-anchor="middle" filter="url(#t)">%s</text>' % esc(words["title"]))
     body.append('<text class="h" x="640" y="282" font-size="25" fill="#ffe1ef" text-anchor="middle" filter="url(#t)">%s</text>' % esc(words["line"]))
     body.append(petals(rng, 18, w, h, (0.8, 1.5)))
+    # Last, so the petals fall behind it.
+    body.append('<g class="bob"><g filter="url(#t)">%s</g></g>' % inline("aulama-logo.svg", left, high, wide, "au").replace("url(#au-word)", "#fff"))
     body.append("</g>")
     css = """
 .bob{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
