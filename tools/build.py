@@ -273,7 +273,7 @@ def timeline():
     months = DATA["timeline"]
     w, top, row = 820, 70, 104
     h = top + row * len(months) + 10
-    text = "".join(m["month"] + "".join(i["name"] for i in m["items"]) for m in months) + DATA["timelineTitle"] + "而家"
+    text = "".join(m["month"] + "".join(i["name"] for i in m["items"]) for m in months) + DATA["timelineTitle"] + "現在"
     spine_x = 150
     lit = []
     y0, y1 = top + 30, top + row * (len(months) - 1) + 30
@@ -308,7 +308,7 @@ def timeline():
             body.append('<text class="f" x="%.0f" y="%d" font-size="21" fill="#e4e9f4">%s</text>' % (tx, y + 7, esc(item["name"])))
             x += label_w + 12
         if last:
-            body.append('<text class="f" x="%.0f" y="%d" font-size="17" letter-spacing="1" fill="#41e0b5">● 而家</text>' % (x + 4, y + 6))
+            body.append('<text class="f" x="%.0f" y="%d" font-size="17" letter-spacing="1" fill="#41e0b5">● 現在</text>' % (x + 4, y + 6))
         body.append("</g>")
     css = """
 .runner{animation:run 7s linear 1s infinite both}@keyframes run{0%%{transform:translateY(0);opacity:0}4%%{opacity:1}96%%{opacity:1}100%%{transform:translateY(%dpx);opacity:0}}
