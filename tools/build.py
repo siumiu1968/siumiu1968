@@ -19,8 +19,8 @@ os.makedirs(OUT, exist_ok=True)
 
 # ---- fonts: a weight of Fredoka for Latin text, Resource Han Rounded for Chinese
 
-fredoka = instancer.instantiateVariableFont(TTFont(os.path.join(SRC, "aulama-fredoka.ttf")), {"wght": 600})
-han = TTFont(os.path.join(SRC, "resource-han-rounded-hk-heavy.ttf"))
+fredoka = instancer.instantiateVariableFont(TTFont(os.path.join(SRC, "aulama-fredoka.ttf"), recalcTimestamp=False), {"wght": 600})
+han = TTFont(os.path.join(SRC, "resource-han-rounded-hk-heavy.ttf"), recalcTimestamp=False)
 FONTS = [("F", fredoka), ("H", han)]
 CMAPS = {name: font.getBestCmap() for name, font in FONTS}
 
@@ -43,7 +43,7 @@ def font_faces(used):
             chars = {c for c in chars if ord(c) > 0x2000 or c in "·"} | {" "}
         options = subset.Options(); options.flavor = "woff2"; options.layout_features = ["kern", "palt"]; options.name_IDs = [1, 2]
         options.notdef_outline = False; options.hinting = False
-        buffer = io.BytesIO(); font.save(buffer); buffer.seek(0); copy = TTFont(buffer)
+        buffer = io.BytesIO(); font.save(buffer); buffer.seek(0); copy = TTFont(buffer, recalcTimestamp=False)
         sub = subset.Subsetter(options); sub.populate(text="".join(sorted(chars))); sub.subset(copy)
         out = io.BytesIO(); copy.flavor = "woff2"; copy.save(out)
         rules.append("@font-face{font-family:%s;src:url(data:font/woff2;base64,%s) format('woff2')}" % (name, base64.b64encode(out.getvalue()).decode()))
@@ -282,49 +282,98 @@ def repo_card(p, index):
 
 def timeline():
     months = DATA["timeline"]
+    n = len(months)
     w, top, row = 820, 96, 100
-    h = top + row * len(months) + 24
+    h = top + row * n + 24
     rng = random.Random(2026)
     text = "".join(m["month"] + "".join(i["name"] for i in m["items"]) for m in months) + DATA["timelineTitle"] + "現在"
     spine_x = 150
-    y0, y1 = top + 30, top + row * (len(months) - 1) + 30
-    body = [DEFS, '<defs><clipPath id="c"><rect width="%d" height="%d" rx="30"/></clipPath>' % (w, h),
+    y0, y1 = top + 30, top + row * (n - 1) + 30
+    # A light runs down the line once a cycle. It leaves the top at `start` and reaches the bottom at `end`
+    # (percent of the cycle); each month lights up as the light passes it.
+    cycle, start, end, tail = 7.5, 4.0, 86.0, 230
+    anim = "%.1fs linear 1s infinite both" % cycle
+    def at(k): return start + (end - start) * k / max(1, n - 1)
+    def pct(v): return "%.1f%%" % min(100.0, max(0.0, v))
+
+    # Where every label sits, so the masks for the shine can be written before the labels themselves.
+    rows = []
+    for k, m in enumerate(months):
+        y = top + row * k + 30
+        x, chips = spine_x + 40, []
+        for item in m["items"]:
+            label_w = width(item["name"], 21) + (66 if item.get("icon") else 34)
+            chips.append((x, label_w, item))
+            x += label_w + 12
+        rows.append((y, chips, x))
+
+    defs = ['<defs><clipPath id="c"><rect width="%d" height="%d" rx="30"/></clipPath>' % (w, h),
+            '<clipPath id="sp"><rect x="%d" y="%d" width="64" height="%d"/></clipPath>' % (spine_x - 32, y0, y1 - y0),
             '<linearGradient id="dim" x1="0" x2="1"><stop offset="0" stop-color="#0b1235" stop-opacity=".55"/><stop offset=".7" stop-color="#0b1235" stop-opacity=".2"/><stop offset="1" stop-color="#0b1235" stop-opacity=".1"/></linearGradient>',
-            '<radialGradient id="dot"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd2e6"/><stop offset="1" stop-color="#ff8fbd" stop-opacity="0"/></radialGradient>',
-            '<filter id="t" x="-5%" y="-30%" width="110%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity=".5"/></filter></defs>']
+            '<linearGradient id="tail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fc8" stop-opacity="0"/><stop offset=".55" stop-color="#ff8fc8" stop-opacity=".6"/><stop offset=".9" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff"/></linearGradient>',
+            '<radialGradient id="head"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#ffb8d9" stop-opacity=".6"/><stop offset="1" stop-color="#ff8fc8" stop-opacity="0"/></radialGradient>',
+            '<radialGradient id="halo"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd3e8" stop-opacity=".75"/><stop offset="1" stop-color="#ff8fc8" stop-opacity="0"/></radialGradient>',
+            '<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>',
+            '<filter id="soft" x="-300%" y="-20%" width="700%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>',
+            '<filter id="t" x="-5%" y="-30%" width="110%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity=".5"/></filter>']
+    for k, (y, chips, _) in enumerate(rows):
+        defs.append('<mask id="mk%d" maskUnits="userSpaceOnUse" x="0" y="0" width="%d" height="%d">%s</mask>'
+                    % (k, w, h, "".join('<rect x="%.0f" y="%d" width="%.0f" height="48" rx="24" fill="#fff"/>' % (x, y - 24, cw) for x, cw, _ in chips)))
+    defs.append("</defs>")
+
+    body = [DEFS, "".join(defs)]
     body.append('<g clip-path="url(#c)"><image class="kb" href="%s" xlink:href="%s" x="-12" y="-10" width="%d" height="%d" preserveAspectRatio="xMidYMid slice"/>' % (scene("sunset-tall"), scene("sunset-tall"), w + 24, h + 20))
     body.append('<rect width="%d" height="%d" fill="url(#dim)"/>' % (w, h))
     body.append('<text class="f" x="46" y="60" font-size="22" letter-spacing="3" fill="#fff" filter="url(#t)">%s</text>' % esc(DATA["timelineTitle"]))
-    body.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round"/>' % (spine_x, y0, spine_x, y1))
-    body.append('<circle class="runner" cx="%d" cy="%d" r="18" fill="url(#dot)"/>' % (spine_x, y0))
-    lit = []
-    for k, m in enumerate(months):
-        y = top + row * k + 30
-        last = k == len(months) - 1
-        at = 100 * k / max(1, len(months) - 1)
+    body.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#fff" stroke-opacity=".42" stroke-width="4" stroke-linecap="round"/>' % (spine_x, y0, spine_x, y1))
+    # The light: a glowing tail (kept on the line) and a bright head with a turning sparkle.
+    body.append('<g clip-path="url(#sp)"><g class="beam">'
+                '<rect x="%d" y="%d" width="16" height="%d" rx="8" fill="url(#tail)" filter="url(#soft)"/>'
+                '<rect x="%d" y="%d" width="6" height="%d" rx="3" fill="url(#tail)"/></g></g>'
+                % (spine_x - 8, y0 - tail, tail, spine_x - 3, y0 - tail, tail))
+    body.append('<g class="beam"><circle cx="%d" cy="%d" r="34" fill="url(#head)"/>'
+                '<g transform="translate(%d %d) scale(1.2)"><use class="spin" style="animation-duration:3s" href="#spark" xlink:href="#spark"/></g></g>'
+                % (spine_x, y0, spine_x, y0))
+    css = [".beam{opacity:0;animation:beam %s}" % anim,
+           "@keyframes beam{0%%{transform:translateY(0);opacity:0}%s{transform:translateY(0);opacity:1}%s{transform:translateY(%dpx);opacity:1}%s{opacity:0}100%%{transform:translateY(%dpx);opacity:0}}"
+           % (pct(start), pct(end), y1 - y0, pct(end + 7), y1 - y0)]
+    for k, (m, (y, chips, row_end)) in enumerate(zip(months, rows)):
+        t = at(k)
+        last = k == n - 1
+        css.append(".g%d{opacity:0;animation:g%d %s}@keyframes g%d{0%%,%s{opacity:0}%s,%s{opacity:1}%s,100%%{opacity:0}}"
+                   % (k, k, anim, k, pct(t - 3), pct(t + 1), pct(t + 4), pct(t + 16)))
+        css.append(".p%d{transform-box:view-box;transform-origin:%dpx %dpx;animation:p%d %s}@keyframes p%d{0%%,%s{transform:scale(1)}%s{transform:scale(1.4)}%s,100%%{transform:scale(1)}}"
+                   % (k, spine_x, y, k, anim, k, pct(t - 2), pct(t + 1.5), pct(t + 10)))
+        first = chips[0][0]
+        x0 = first - 70
+        css.append(".s%d{animation:s%d %s}@keyframes s%d{0%%,%s{transform:translateX(0)}%s,100%%{transform:translateX(%.0fpx)}}"
+                   % (k, k, anim, k, pct(t), pct(t + 11), row_end + 10 - x0))
         body.append('<g class="node n%d">' % k)
-        lit.append("@keyframes l%d{0%%,%.1f%%,%.1f%%,100%%{fill-opacity:.86}%.1f%%{fill-opacity:1}}.n%d rect{animation:l%d 7s linear 1s infinite}" % (k, max(0, at - 8), min(100, at + 10), at, k, k))
+        body.append('<circle class="g%d" cx="%d" cy="%d" r="42" fill="url(#halo)"/>' % (k, spine_x, y))
         body.append('<text class="f" x="%d" y="%d" font-size="26" fill="#fff" text-anchor="end" filter="url(#t)">%s</text>' % (spine_x - 32, y + 9, esc(m["month"])))
-        body.append('<g transform="translate(%d %d) scale(%.2f)"><use class="spin" style="animation-duration:%ds" href="#blossom" xlink:href="#blossom"/></g>' % (spine_x, y, 1.7 if last else 1.35, 9 + k))
-        x = spine_x + 40
-        for item in m["items"]:
-            label_w = width(item["name"], 21) + (66 if item.get("icon") else 34)
-            body.append('<rect x="%.0f" y="%d" width="%.0f" height="48" rx="24" fill="#fff" fill-opacity=".86"/>' % (x, y - 24, label_w))
+        body.append('<g class="p%d"><g transform="translate(%d %d) scale(%.2f)"><use class="spin" style="animation-duration:%ds" href="#blossom" xlink:href="#blossom"/></g></g>'
+                    % (k, spine_x, y, 1.7 if last else 1.35, 9 + k))
+        # A glowing outline around the month's labels while the light is here.
+        body.append('<g class="g%d">%s</g>' % (k, "".join(
+            '<rect x="%.0f" y="%d" width="%.0f" height="68" rx="34" fill="none" stroke="#ff8fc8" stroke-opacity=".25" stroke-width="6"/>'
+            '<rect x="%.0f" y="%d" width="%.0f" height="60" rx="30" fill="none" stroke="#ff9fd0" stroke-opacity=".6" stroke-width="4"/>'
+            '<rect x="%.0f" y="%d" width="%.0f" height="54" rx="27" fill="none" stroke="#fff" stroke-width="2.5"/>'
+            % (x - 10, y - 34, cw + 20, x - 6, y - 30, cw + 12, x - 3, y - 27, cw + 6) for x, cw, _ in chips)))
+        for x, cw, item in chips:
+            body.append('<rect x="%.0f" y="%d" width="%.0f" height="48" rx="24" fill="#fff" fill-opacity=".9"/>' % (x, y - 24, cw))
             tx = x + 18
             if item.get("icon"):
                 body.append('<image href="%s" xlink:href="%s" x="%.0f" y="%d" width="32" height="32"/>' % ((icon(item["icon"], 64),) * 2 + (x + 9, y - 16)))
                 tx = x + 50
             body.append('<text class="f" x="%.0f" y="%d" font-size="21" fill="%s">%s</text>' % (tx, y + 7, NAVY, esc(item["name"])))
-            x += label_w + 12
+        # A shine that runs across the labels, left to right, as the light arrives.
+        body.append('<g mask="url(#mk%d)"><path class="s%d" d="M%.0f %d h44 l-18 48 h-44 z" fill="url(#shine)"/></g>' % (k, k, x0 + 18, y - 24))
         if last:
-            body.append('<rect x="%.0f" y="%d" width="72" height="34" rx="17" fill="#41e0b5"/><text class="f" x="%.0f" y="%d" font-size="17" fill="#063b2c" text-anchor="middle">現在</text>' % (x + 2, y - 17, x + 38, y + 6))
+            body.append('<rect x="%.0f" y="%d" width="72" height="34" rx="17" fill="#41e0b5"/><text class="f" x="%.0f" y="%d" font-size="17" fill="#063b2c" text-anchor="middle">現在</text>' % (row_end + 2, y - 17, row_end + 38, y + 6))
         body.append("</g>")
     body.append(petals(rng, 12, w, h, (0.7, 1.3)))
     body.append("</g>")
-    css = """
-.runner{animation:run 7s linear 1s infinite both}@keyframes run{0%%{transform:translateY(0);opacity:0}4%%{opacity:1}96%%{opacity:1}100%%{transform:translateY(%dpx);opacity:0}}
-""" % (y1 - y0) + "".join(lit)
-    document("timeline.svg", w, h, "".join(body), css, text, DATA["timelineTitle"])
+    document("timeline.svg", w, h, "".join(body), "".join(css), text, DATA["timelineTitle"])
 
 # ---- what I work with, drifting across the clouds
 
