@@ -1,0 +1,394 @@
+{
+  "name": "siumiu1968",
+  "kicker": "AULAMA  ·  APPS & EVERYDAY TOOLS",
+  "typing": [
+    "整自己每日都會用嘅 App",
+    "動漫・電視・巴士・翻譯・股票",
+    "由設計、App 寫到伺服器",
+    "一個 Aulama ID，用晒全部產品"
+  ],
+  "platforms": [
+    "macOS",
+    "iOS",
+    "iPadOS",
+    "Android",
+    "Android TV",
+    "Windows",
+    "Web"
+  ],
+  "orbit": [
+    [
+      "anime",
+      "tv",
+      "tvplus",
+      "chat"
+    ],
+    [
+      "translate",
+      "bus",
+      "vpn",
+      "stock",
+      "media"
+    ]
+  ],
+  "numbers": [
+    {
+      "value": "9",
+      "label": "個 Aulama 產品"
+    },
+    {
+      "value": "7",
+      "label": "個平台"
+    },
+    {
+      "value": "1,259",
+      "label": "次 GitHub 貢獻（近一年）"
+    },
+    {
+      "value": "1",
+      "label": "個帳戶通行全部"
+    }
+  ],
+  "products": [
+    {
+      "id": "anime",
+      "name": "Aulama Anime",
+      "icon": "anime.png",
+      "accent": "#7c8cff",
+      "platforms": "Web · Android · Android TV",
+      "text": "追番、跳過片頭片尾，\nAnime4K 同 AI HDR 增強畫質。",
+      "url": "https://aulama.org/products/aulama-anime/"
+    },
+    {
+      "id": "chat",
+      "name": "Aulama Chat",
+      "icon": "chat.png",
+      "accent": "#ff5aa5",
+      "platforms": "Web · Android",
+      "text": "同唔同嘅 AI 模型傾偈，\n處理檔案同專案。",
+      "url": "https://aulama.org/products/aulama-chat/"
+    },
+    {
+      "id": "translate",
+      "name": "Translate",
+      "icon": "translate.png",
+      "accent": "#2ec8ff",
+      "platforms": "Web",
+      "text": "文字、圖片同即時語音翻譯，\n影張相就譯到。",
+      "url": "https://aulama.org/products/aulama-translate/"
+    },
+    {
+      "id": "bus",
+      "name": "Aulama Bus",
+      "icon": "bus.png",
+      "accent": "#ff9a3c",
+      "platforms": "Web · Android",
+      "text": "巴士、港鐵、小巴實時到站，\n夠鐘出門會提你。",
+      "url": "https://aulama.org/products/bus-intelligence/"
+    },
+    {
+      "id": "tv",
+      "name": "Aulama TV",
+      "icon": "tv.png",
+      "accent": "#5aa0ff",
+      "platforms": "Web · Android · Android TV",
+      "text": "直播頻道同節目表，\n自動揀最順嘅線路。",
+      "url": "https://aulama.org/products/aulama-tv/"
+    },
+    {
+      "id": "tvplus",
+      "name": "TV+",
+      "icon": "tvplus.png",
+      "accent": "#c06bff",
+      "platforms": "Web · Android · Android TV",
+      "text": "電影同劇集，\n續播進度跟住你每部裝置。",
+      "url": "https://aulama.org/products/tv-plus/"
+    },
+    {
+      "id": "vpn",
+      "name": "Aulama VPN",
+      "icon": "vpn.png",
+      "accent": "#3f86ff",
+      "platforms": "Web · 受邀制",
+      "text": "受邀制私人網絡，\n用量、訂閱同裝置一眼睇晒。",
+      "url": "https://aulama.org/products/aulama-vpn/"
+    },
+    {
+      "id": "stock",
+      "name": "Aulama Stock",
+      "icon": "stock.png",
+      "accent": "#9aa3fa",
+      "platforms": "Web · 受邀制",
+      "text": "多市場 K 線、技術指標\n同 AI 解讀嘅研究終端。",
+      "url": "https://aulama.org/products/aulama-stock/"
+    },
+    {
+      "id": "media",
+      "name": "Aulama Media",
+      "icon": "media.png",
+      "accent": "#4c8dff",
+      "platforms": "Web",
+      "text": "影片同聲音轉換，\n揀好格式就攞得走。",
+      "url": "https://aulama.org/products/aulama-media/"
+    }
+  ],
+  "repos": [
+    {
+      "id": "aniluma4k",
+      "name": "AniLuma4K",
+      "draw": "aniluma",
+      "accent": "#8f7cff",
+      "language": "JavaScript",
+      "where": "WebGPU · WGSL",
+      "version": "v0.1.0",
+      "stars": 1,
+      "badge": "最新",
+      "text": "喺瀏覽器即時將動畫升到 4K，再轉做 HDR。\nApple M5 Max 上每焦耳多處理 32% 畫格。",
+      "url": "https://github.com/siumiu1968/AniLuma4K"
+    },
+    {
+      "id": "lidpulse",
+      "name": "LidPulse",
+      "icon": "lidpulse.png",
+      "accent": "#ff8a5c",
+      "language": "Swift",
+      "where": "macOS",
+      "version": "v1.2.1",
+      "stars": 3,
+      "text": "控制 MacBook Pro 背面會發光嘅 Apple 標誌：\n呼吸、跟音樂跳，或者做 AI 助手狀態燈。",
+      "url": "https://github.com/siumiu1968/LidPulse"
+    },
+    {
+      "id": "codex-accounts",
+      "name": "Codex Accounts",
+      "icon": "codex.png",
+      "accent": "#5ad1a0",
+      "language": "Swift",
+      "where": "macOS",
+      "version": "v4.0.2",
+      "stars": 8,
+      "text": "喺 Mac 同時用幾個 Codex 帳戶：獨立視窗、\n每分鐘更新額度、用量分析同 13 款主題。",
+      "url": "https://github.com/siumiu1968/codex-accounts"
+    },
+    {
+      "id": "anime-tv",
+      "name": "Aulama Anime TV",
+      "icon": "anime.png",
+      "accent": "#7c8cff",
+      "language": "Kotlin",
+      "where": "Android TV · Google TV",
+      "version": "v3.3.7",
+      "stars": 23,
+      "text": "為遙控器而設嘅電視動漫 App：中文搜尋、\n追番時間表，一撳跳過片頭片尾。",
+      "url": "https://github.com/siumiu1968/AulamaAnime_TV"
+    },
+    {
+      "id": "aulama-tv",
+      "name": "Aulama TV",
+      "icon": "tv.png",
+      "accent": "#5aa0ff",
+      "language": "Kotlin",
+      "where": "Android TV · Android",
+      "version": "v2.8.0",
+      "stars": 6,
+      "text": "電視直播播放器：智能選線、節目表同步，\n英文直播仲有即時字幕。",
+      "url": "https://github.com/siumiu1968/Aulama_TV"
+    },
+    {
+      "id": "transcomic",
+      "name": "TransComic",
+      "icon": "transcomic.svg",
+      "accent": "#ef5a58",
+      "language": "TypeScript",
+      "where": "Web",
+      "text": "漫畫翻譯工作台：OCR 搵對白、AI 翻譯、\n自動嵌字，手機電腦都睇得。",
+      "url": "https://github.com/siumiu1968/transcomic"
+    }
+  ],
+  "timelineTitle": "2026  ·  一年做咗啲咩",
+  "timeline": [
+    {
+      "month": "4 月",
+      "items": [
+        {
+          "name": "Aulama TV",
+          "icon": "tv.png"
+        },
+        {
+          "name": "Aulama Anime TV",
+          "icon": "anime.png"
+        }
+      ]
+    },
+    {
+      "month": "5 月",
+      "items": [
+        {
+          "name": "Codex Accounts",
+          "icon": "codex.png"
+        }
+      ]
+    },
+    {
+      "month": "7 月",
+      "items": [
+        {
+          "name": "Anime Android App",
+          "icon": "anime.png"
+        },
+        {
+          "name": "Chat Android",
+          "icon": "chat.png"
+        }
+      ]
+    },
+    {
+      "month": "8 月",
+      "items": [
+        {
+          "name": "TransComic",
+          "icon": "transcomic.svg"
+        }
+      ]
+    },
+    {
+      "month": "9 月",
+      "items": [
+        {
+          "name": "Aulama 主站",
+          "icon": "aulama-mark.png"
+        },
+        {
+          "name": "Aulama Bus",
+          "icon": "bus.png"
+        }
+      ]
+    },
+    {
+      "month": "10 月",
+      "items": [
+        {
+          "name": "TV+",
+          "icon": "tvplus.png"
+        },
+        {
+          "name": "Aulama VPN",
+          "icon": "vpn.png"
+        },
+        {
+          "name": "管理後台"
+        }
+      ]
+    },
+    {
+      "month": "11 月",
+      "items": [
+        {
+          "name": "LidPulse",
+          "icon": "lidpulse.png"
+        },
+        {
+          "name": "Stock 終端",
+          "icon": "stock.png"
+        },
+        {
+          "name": "Translate",
+          "icon": "translate.png"
+        }
+      ]
+    },
+    {
+      "month": "12 月",
+      "items": [
+        {
+          "name": "AniLuma4K"
+        },
+        {
+          "name": "Mac · iPhone · Windows App"
+        }
+      ]
+    }
+  ],
+  "stack": [
+    [
+      [
+        "Swift",
+        "#f05138"
+      ],
+      [
+        "SwiftUI",
+        "#2b9bff"
+      ],
+      [
+        "Metal",
+        "#9aa4b8"
+      ],
+      [
+        "Kotlin",
+        "#a97bff"
+      ],
+      [
+        "Jetpack Compose",
+        "#41e0b5"
+      ],
+      [
+        "MPV",
+        "#7c8cff"
+      ],
+      [
+        "TypeScript",
+        "#3178c6"
+      ],
+      [
+        "React",
+        "#61dafb"
+      ],
+      [
+        "Vite",
+        "#bd34fe"
+      ]
+    ],
+    [
+      [
+        "WebGPU",
+        "#ff7ac6"
+      ],
+      [
+        "WGSL",
+        "#ff9d42"
+      ],
+      [
+        "Node.js",
+        "#5fa04e"
+      ],
+      [
+        "Python",
+        "#ffd43b"
+      ],
+      [
+        "nginx",
+        "#2bb673"
+      ],
+      [
+        "Cloudflare",
+        "#f38020"
+      ],
+      [
+        "Linux",
+        "#e6e9f0"
+      ],
+      [
+        "OpenWrt",
+        "#41a3ff"
+      ],
+      [
+        "Codex",
+        "#9aa4b8"
+      ],
+      [
+        "Claude Code",
+        "#d97757"
+      ]
+    ]
+  ]
+}
