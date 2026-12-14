@@ -1,3 +1,5 @@
+<p align="right"><a href="https://github.com/siumiu1968"><img src="assets/lang-zh-on.svg" height="40" alt="中文（目前頁面）"></a><a href="README.en.md"><img src="assets/lang-en-off.svg" height="40" alt="English"></a></p>
+
 <a href="https://aulama.org"><img src="assets/header.svg" width="100%" alt="siumiu1968：開發自己每天都會使用的 App。櫻花樹下的海岸，對話框逐字打出自我介紹。"></a>
 
 ### 你好，我是 siumiu1968
@@ -5,8 +7,6 @@
 我正在開發 **[Aulama](https://aulama.org)**：一系列自己每天都會使用的應用程式。看動漫、看電視、搭巴士、翻譯、研究股票、與 AI 對話，全部以同一個 Aulama ID 登入。
 
 從設計、動畫、Android 與 Android TV App、Mac App，到背後的網站和伺服器，都由我親手完成。我最重視的是使用起來是否順手：遙控器按下去要立即有反應，動畫要流暢，畫面要好看。
-
-<sub>Building Aulama, a family of everyday apps for anime, TV, transit, translation and research, from design and motion to Android TV, Apple platforms and the servers behind them.</sub>
 
 <img src="assets/numbers.svg" width="100%" alt="8 個 Aulama 產品，7 個平台，近一年超過 1,200 次 GitHub 貢獻，1 個帳戶通用所有產品。">
 

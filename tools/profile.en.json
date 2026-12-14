@@ -1,0 +1,247 @@
+{
+  "name": "siumiu1968",
+  "kicker": "AULAMA  ·  APPS & EVERYDAY TOOLS",
+  "typing": [
+    "Building apps I use every day",
+    "Anime · TV · Bus · Translate · Stocks",
+    "From design and apps to servers",
+    "One Aulama ID for every product"
+  ],
+  "platforms": [
+    "macOS",
+    "iOS",
+    "iPadOS",
+    "Android",
+    "Android TV",
+    "Windows",
+    "Web"
+  ],
+  "orbit": [
+    [
+      "anime",
+      "tv",
+      "tvplus",
+      "chat"
+    ],
+    [
+      "translate",
+      "bus",
+      "vpn",
+      "stock"
+    ]
+  ],
+  "numbers": [
+    {
+      "value": "8",
+      "label": "Aulama products"
+    },
+    {
+      "value": "7",
+      "label": "platforms"
+    },
+    {
+      "value": "1,200+",
+      "label": "GitHub contributions this year"
+    },
+    {
+      "value": "1",
+      "label": "account for every product"
+    }
+  ],
+  "repos": [
+    {
+      "id": "aniluma4k",
+      "name": "AniLuma4K",
+      "draw": "aniluma",
+      "accent": "#8f7cff",
+      "language": "JavaScript",
+      "where": "WebGPU · WGSL",
+      "version": "v0.1.0",
+      "stars": 1,
+      "badge": "New",
+      "text": "Upscales anime to 4K in real time, then adds HDR,\nwith 32% more frames per joule on Apple M5 Max.",
+      "url": "https://github.com/siumiu1968/AniLuma4K",
+      "scene": "r-blue"
+    },
+    {
+      "id": "lidpulse",
+      "name": "LidPulse",
+      "icon": "lidpulse.png",
+      "accent": "#ff8a5c",
+      "language": "Swift",
+      "where": "macOS",
+      "version": "v1.2.1",
+      "stars": 3,
+      "text": "Controls the glowing Apple logo on MacBook Pro:\nbreathe, pulse to music, or show AI agent status.",
+      "url": "https://github.com/siumiu1968/LidPulse",
+      "scene": "r-rain-blue"
+    },
+    {
+      "id": "codex-accounts",
+      "name": "Codex Accounts",
+      "icon": "codex.png",
+      "accent": "#5ad1a0",
+      "language": "Swift",
+      "where": "macOS",
+      "version": "v4.0.2",
+      "stars": 8,
+      "text": "Run several Codex accounts at once on a Mac:\nown windows, live quotas, usage stats, 13 themes.",
+      "url": "https://github.com/siumiu1968/codex-accounts",
+      "scene": "p-codex"
+    },
+    {
+      "id": "anime-tv",
+      "name": "Aulama Anime TV",
+      "icon": "anime.png",
+      "accent": "#7c8cff",
+      "language": "Kotlin",
+      "where": "Android TV · Google TV",
+      "version": "v3.3.7",
+      "stars": 23,
+      "text": "An anime app for TV, made for the remote:\nChinese search, schedules, one-press intro skip.",
+      "url": "https://github.com/siumiu1968/AulamaAnime_TV",
+      "scene": "r-sunset"
+    },
+    {
+      "id": "aulama-tv",
+      "name": "Aulama TV",
+      "icon": "tv.png",
+      "accent": "#5aa0ff",
+      "language": "Kotlin",
+      "where": "Android TV · Android",
+      "version": "v2.8.0",
+      "stars": 6,
+      "text": "Live TV player: smart line picking, synced guide,\nand live captions on English channels.",
+      "url": "https://github.com/siumiu1968/Aulama_TV",
+      "scene": "r-golden"
+    },
+    {
+      "id": "transcomic",
+      "name": "TransComic",
+      "icon": "transcomic.svg",
+      "accent": "#ef5a58",
+      "language": "TypeScript",
+      "where": "Web",
+      "text": "A comic translation studio: OCR, AI translation and\nauto lettering, readable on phone and desktop.",
+      "url": "https://github.com/siumiu1968/transcomic",
+      "scene": "p-studio"
+    }
+  ],
+  "timelineTitle": "2026  ·  WHAT I BUILT THIS YEAR",
+  "timeline": [
+    {
+      "month": "Apr",
+      "items": [
+        {
+          "name": "Aulama TV",
+          "icon": "tv.png"
+        },
+        {
+          "name": "Aulama Anime TV",
+          "icon": "anime.png"
+        }
+      ]
+    },
+    {
+      "month": "May",
+      "items": [
+        {
+          "name": "Codex Accounts",
+          "icon": "codex.png"
+        }
+      ]
+    },
+    {
+      "month": "Jul",
+      "items": [
+        {
+          "name": "Anime Android App",
+          "icon": "anime.png"
+        },
+        {
+          "name": "Chat Android",
+          "icon": "chat.png"
+        }
+      ]
+    },
+    {
+      "month": "Aug",
+      "items": [
+        {
+          "name": "TransComic",
+          "icon": "transcomic.svg"
+        }
+      ]
+    },
+    {
+      "month": "Sep",
+      "items": [
+        {
+          "name": "Aulama website",
+          "icon": "aulama-mark.png"
+        },
+        {
+          "name": "Aulama Bus",
+          "icon": "bus.png"
+        }
+      ]
+    },
+    {
+      "month": "Oct",
+      "items": [
+        {
+          "name": "TV+",
+          "icon": "tvplus.png"
+        },
+        {
+          "name": "Aulama VPN",
+          "icon": "vpn.png"
+        },
+        {
+          "name": "Admin console"
+        }
+      ]
+    },
+    {
+      "month": "Nov",
+      "items": [
+        {
+          "name": "LidPulse",
+          "icon": "lidpulse.png"
+        },
+        {
+          "name": "Stock terminal",
+          "icon": "stock.png"
+        },
+        {
+          "name": "Translate",
+          "icon": "translate.png"
+        }
+      ]
+    },
+    {
+      "month": "Dec",
+      "items": [
+        {
+          "name": "AniLuma4K"
+        },
+        {
+          "name": "Mac · iPhone · Windows apps"
+        }
+      ]
+    }
+  ],
+  "speaker": "siumiu1968",
+  "titles": {
+    "products": "Aulama Products",
+    "repos": "Open Source",
+    "year": "My 2026",
+    "stack": "Toolbox",
+    "contact": "Get in Touch"
+  },
+  "farewell": {
+    "title": "Thanks for visiting",
+    "line": "Come see my work at aulama.org"
+  },
+  "now": "Now"
+}
