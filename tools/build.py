@@ -274,15 +274,14 @@ def numbers():
 
 # ---- open source cards: each on a scene of its own
 
-LANG = {"Swift": "#f05138", "Kotlin": "#a97bff", "TypeScript": "#3178c6", "JavaScript": "#f1e05a"}
+LANG = {"Python": "#3776ab", "Swift": "#f05138", "Kotlin": "#a97bff", "TypeScript": "#3178c6", "JavaScript": "#f1e05a"}
 
 def repo_card(p, index):
     w, h, r = 620, 320, 30
     rng = random.Random(index * 11 + 3)
-    meta = "  ".join(x for x in [p.get("version"), ("★ %d" % p["stars"]) if p.get("stars") else None] if x)
     foot = p["language"] + "  ·  " + p["where"]
     lines = p["text"].split("\n")
-    text = p["name"] + meta + foot + (p.get("badge") or "") + "4KHDR"
+    text = p["name"] + foot + "4KHDR"
     body = [DEFS, '<defs><clipPath id="c"><rect width="%d" height="%d" rx="%d"/></clipPath>' % (w, h, r),
             '<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081028" stop-opacity=".1"/><stop offset=".45" stop-color="#081028" stop-opacity=".35"/><stop offset="1" stop-color="#081028" stop-opacity=".86"/></linearGradient>',
             '<filter id="t" x="-5%" y="-30%" width="110%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity=".55"/></filter></defs>']
@@ -296,12 +295,7 @@ def repo_card(p, index):
                     '<rect x="47" y="93" width="54" height="16" rx="8" fill="#ff9d42"/><text class="f" x="74" y="105.5" font-size="11" letter-spacing="1.5" fill="#fff" text-anchor="middle">HDR</text>')
     else:
         body.append('<image href="%s" xlink:href="%s" x="36" y="36" width="76" height="76"/>' % ((icon(p["icon"]),) * 2))
-    body.append('<text class="f" x="140" y="72" font-size="34" fill="#fff" filter="url(#t)">%s</text>' % esc(p["name"]))
-    if p.get("badge"):
-        bx = 140 + width(p["name"], 34) + 14; bw = width(p["badge"], 15) + 24
-        body.append('<rect x="%.0f" y="47" width="%.0f" height="30" rx="15" fill="#ff5c9e"/><text class="f" x="%.0f" y="67" font-size="15" fill="#fff" text-anchor="middle">%s</text>' % (bx, bw, bx + bw / 2, esc(p["badge"])))
-    mw = width(meta, 17) + 28
-    if meta: body.append('<rect x="140" y="88" width="%.0f" height="30" rx="15" fill="#fff" fill-opacity=".88"/><text class="f" x="%.0f" y="108" font-size="17" fill="%s" text-anchor="middle">%s</text>' % (mw, 140 + mw / 2, NAVY, esc(meta)))
+    body.append('<text class="f" x="140" y="86" font-size="34" fill="#fff" filter="url(#t)">%s</text>' % esc(p["name"]))
     for k, line in enumerate(lines):
         body.append('<text class="s" x="30" y="%d" font-size="23" font-weight="600" fill="#fff" filter="url(#t)">%s</text>' % (206 + k * 34, esc(line)))
     fw = width(foot, 16) + 46
@@ -318,7 +312,7 @@ def timeline():
     w, top, row = 820, 96, 100
     h = top + row * n + 24
     rng = random.Random(2026)
-    text = "".join(m["month"] + "".join(i["name"] for i in m["items"]) for m in months) + DATA["timelineTitle"] + DATA.get("now", "現在")
+    text = "".join(m["month"] + "".join(i["name"] for i in m["items"]) for m in months) + DATA["timelineTitle"]
     spine_x = 150
     y0, y1 = top + 30, top + row * (n - 1) + 30
     # A light runs down the line once a cycle. It leaves the top at `start` and reaches the bottom at `end`
@@ -400,8 +394,6 @@ def timeline():
             body.append('<text class="f" x="%.0f" y="%d" font-size="21" fill="%s">%s</text>' % (tx, y + 7, NAVY, esc(item["name"])))
         # A shine that runs across the labels, left to right, as the light arrives.
         body.append('<g mask="url(#mk%d)"><path class="s%d" d="M%.0f %d h44 l-18 48 h-44 z" fill="url(#shine)"/></g>' % (k, k, x0 + 18, y - 24))
-        if last:
-            body.append('<rect x="%.0f" y="%d" width="72" height="34" rx="17" fill="#41e0b5"/><text class="f" x="%.0f" y="%d" font-size="17" fill="#063b2c" text-anchor="middle">%s</text>' % (row_end + 2, y - 17, row_end + 38, y + 6, esc(DATA.get("now", "現在"))))
         body.append("</g>")
     body.append(petals(rng, 12, w, h, (0.7, 1.3)))
     body.append("</g>")
