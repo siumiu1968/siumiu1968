@@ -2,50 +2,45 @@
   "name": "siumiu1968",
   "kicker": "AULAMA  ·  APPS & EVERYDAY TOOLS",
   "typing": [
-    "Building apps I use every day",
-    "Anime · TV · Bus · Translate · Stocks",
-    "From design and apps to servers",
-    "One Aulama ID for every product"
+    "I build apps I use every day",
+    "From bus arrivals to anime on TV",
+    "I design the UI and run the servers",
+    "I also build tools for my Mac"
   ],
   "platforms": [
-    "macOS",
-    "iOS",
-    "iPadOS",
+    "Web",
     "Android",
     "Android TV",
-    "Windows",
-    "Web"
+    "macOS"
   ],
   "orbit": [
     [
       "anime",
-      "tv",
-      "tvplus",
-      "chat"
+      "androidtv",
+      "chat",
+      "translate",
+      "transcomic"
     ],
     [
-      "translate",
       "bus",
+      "tv",
+      "tvplus",
       "vpn",
       "stock"
     ]
   ],
   "numbers": [
     {
+      "value": "10",
+      "label": "product demos"
+    },
+    {
       "value": "8",
-      "label": "Aulama products"
+      "label": "featured projects"
     },
     {
-      "value": "7",
-      "label": "platforms"
-    },
-    {
-      "value": "1,200+",
-      "label": "GitHub contributions this year"
-    },
-    {
-      "value": "1",
-      "label": "account for every product"
+      "value": "2",
+      "label": "profile languages"
     }
   ],
   "repos": [
@@ -55,11 +50,8 @@
       "draw": "aniluma",
       "accent": "#8f7cff",
       "language": "JavaScript",
-      "where": "WebGPU · WGSL",
-      "version": "v0.1.0",
-      "stars": 1,
-      "badge": "New",
-      "text": "Upscales anime to 4K in real time, then adds HDR,\nwith 32% more frames per joule on Apple M5 Max.",
+      "where": "WebGPU · Android TV",
+      "text": "Upscale anime with adaptive HDR on the web\nor play it in 4K locally on Android TV.",
       "url": "https://github.com/siumiu1968/AniLuma4K",
       "scene": "r-blue"
     },
@@ -70,9 +62,7 @@
       "accent": "#ff8a5c",
       "language": "Swift",
       "where": "macOS",
-      "version": "v1.2.1",
-      "stars": 3,
-      "text": "Controls the glowing Apple logo on MacBook Pro:\nbreathe, pulse to music, or show AI agent status.",
+      "text": "Adjust the lid logo on supported MacBook Pro\nmodels or use it to show an AI task’s status.",
       "url": "https://github.com/siumiu1968/LidPulse",
       "scene": "r-rain-blue"
     },
@@ -83,22 +73,18 @@
       "accent": "#5ad1a0",
       "language": "Swift",
       "where": "macOS",
-      "version": "v4.0.2",
-      "stars": 8,
-      "text": "Run several Codex accounts at once on a Mac:\nown windows, live quotas, usage stats, 13 themes.",
+      "text": "Switch Codex accounts on Mac, check usage\nand continue conversations across accounts.",
       "url": "https://github.com/siumiu1968/codex-accounts",
       "scene": "p-codex"
     },
     {
       "id": "anime-tv",
       "name": "Aulama Anime TV",
-      "icon": "anime.png",
+      "icon": "androidtv.png",
       "accent": "#7c8cff",
       "language": "Kotlin",
       "where": "Android TV · Google TV",
-      "version": "v3.3.7",
-      "stars": 23,
-      "text": "An anime app for TV, made for the remote:\nChinese search, schedules, one-press intro skip.",
+      "text": "Browse by genre or weekly schedule, then\nresume an episode from your watch history.",
       "url": "https://github.com/siumiu1968/AulamaAnime_TV",
       "scene": "r-sunset"
     },
@@ -109,25 +95,43 @@
       "accent": "#5aa0ff",
       "language": "Kotlin",
       "where": "Android TV · Android",
-      "version": "v2.8.0",
-      "stars": 6,
-      "text": "Live TV player: smart line picking, synced guide,\nand live captions on English channels.",
+      "text": "Keep favourite channels together and use the\nremote to switch channels or see what’s next.",
       "url": "https://github.com/siumiu1968/Aulama_TV",
       "scene": "r-golden"
     },
     {
       "id": "transcomic",
       "name": "TransComic",
-      "icon": "transcomic.svg",
-      "accent": "#ef5a58",
+      "icon": "transcomic.png",
+      "accent": "#ffcb36",
       "language": "TypeScript",
-      "where": "Web",
-      "text": "A comic translation studio: OCR, AI translation and\nauto lettering, readable on phone and desktop.",
+      "where": "Web · Android",
+      "text": "Detect text with OCR, put translations back\ninto panels and compare both editions.",
       "url": "https://github.com/siumiu1968/transcomic",
       "scene": "p-studio"
+    },
+    {
+      "id": "intro-outro-detector",
+      "name": "Intro / Outro Detector",
+      "icon": "detector.svg",
+      "language": "Python",
+      "where": "FFmpeg",
+      "scene": "r-dew-blue",
+      "url": "https://github.com/siumiu1968/intro-outro-detector",
+      "text": "Compare episodes in a season to locate\nrecurring intros and end credits."
+    },
+    {
+      "id": "dictationfix",
+      "name": "DictationFix",
+      "icon": "dictation.svg",
+      "language": "Swift",
+      "where": "macOS",
+      "scene": "r-harbour",
+      "url": "https://github.com/siumiu1968/DictationFix",
+      "text": "Restart speech and audio services when\ndictation stops responding on macOS."
     }
   ],
-  "timelineTitle": "2026  ·  WHAT I BUILT THIS YEAR",
+  "timelineTitle": "Projects in 2026",
   "timeline": [
     {
       "month": "Apr",
@@ -138,7 +142,7 @@
         },
         {
           "name": "Aulama Anime TV",
-          "icon": "anime.png"
+          "icon": "androidtv.png"
         }
       ]
     },
@@ -155,11 +159,11 @@
       "month": "Jul",
       "items": [
         {
-          "name": "Anime Android App",
+          "name": "Anime for Android",
           "icon": "anime.png"
         },
         {
-          "name": "Chat Android",
+          "name": "Chat for Android",
           "icon": "chat.png"
         }
       ]
@@ -169,7 +173,7 @@
       "items": [
         {
           "name": "TransComic",
-          "icon": "transcomic.svg"
+          "icon": "transcomic.png"
         }
       ]
     },
@@ -190,12 +194,12 @@
       "month": "Oct",
       "items": [
         {
-          "name": "TV+",
+          "name": "Aulama TV+",
           "icon": "tvplus.png"
         },
         {
           "name": "Aulama VPN",
-          "icon": "vpn.png"
+          "icon": "vpn.svg"
         },
         {
           "name": "Admin console"
@@ -210,7 +214,7 @@
           "icon": "lidpulse.png"
         },
         {
-          "name": "Stock terminal",
+          "name": "Stock",
           "icon": "stock.png"
         },
         {
@@ -226,7 +230,12 @@
           "name": "AniLuma4K"
         },
         {
-          "name": "Mac · iPhone · Windows apps"
+          "name": "DictationFix",
+          "icon": "dictation.svg"
+        },
+        {
+          "name": "Skip Detection",
+          "icon": "detector.svg"
         }
       ]
     }
@@ -235,7 +244,7 @@
   "titles": {
     "products": "Aulama Products",
     "repos": "Open Source",
-    "year": "My 2026",
+    "year": "Project Timeline",
     "stack": "Toolbox",
     "contact": "Get in Touch"
   },
@@ -243,5 +252,86 @@
     "title": "Thanks for visiting",
     "line": "Come see my work at aulama.org"
   },
-  "now": "Now"
+  "products": [
+    {
+      "id": "anime",
+      "name": "Aulama Anime",
+      "icon": "anime.png",
+      "platforms": "Web · Android · macOS",
+      "text": "Resume an episode and skip the intro or credits.",
+      "url": "https://aulama.org/products/aulama-anime/"
+    },
+    {
+      "id": "androidtv",
+      "name": "Aulama Anime TV",
+      "icon": "androidtv.png",
+      "platforms": "Android TV · Google TV",
+      "text": "Find a series, check its schedule and resume with the remote.",
+      "url": "https://github.com/siumiu1968/AulamaAnime_TV"
+    },
+    {
+      "id": "chat",
+      "name": "Aulama Chat",
+      "icon": "chat.png",
+      "platforms": "Web · Android",
+      "text": "Choose a model and ask questions about project files.",
+      "url": "https://aulama.org/products/aulama-chat/"
+    },
+    {
+      "id": "translate",
+      "name": "Aulama Translate",
+      "icon": "translate.png",
+      "platforms": "Web",
+      "text": "Translate text, images or a live conversation.",
+      "url": "https://aulama.org/products/aulama-translate/"
+    },
+    {
+      "id": "transcomic",
+      "name": "TransComic",
+      "icon": "transcomic.png",
+      "platforms": "Web · Android",
+      "text": "Translate comic panels and compare them with the original.",
+      "url": "https://github.com/siumiu1968/transcomic"
+    },
+    {
+      "id": "bus",
+      "name": "Aulama Bus",
+      "icon": "bus.png",
+      "platforms": "Web · Android",
+      "text": "Check bus, minibus and MTR arrivals before heading out.",
+      "url": "https://aulama.org/products/bus-intelligence/"
+    },
+    {
+      "id": "tv",
+      "name": "Aulama TV",
+      "icon": "tv.png",
+      "platforms": "Web · Android · Android TV",
+      "text": "Find live channels, save favourites and check what’s on.",
+      "url": "https://aulama.org/products/aulama-tv/"
+    },
+    {
+      "id": "tvplus",
+      "name": "Aulama TV+",
+      "icon": "tvplus.png",
+      "platforms": "Web · Android · Android TV",
+      "text": "Save films and series, then keep watching on another device.",
+      "url": "https://aulama.org/products/tv-plus/"
+    },
+    {
+      "id": "vpn",
+      "name": "Aulama VPN",
+      "icon": "vpn.svg",
+      "platforms": "Web · Invite only",
+      "text": "Review daily traffic, subscriptions and connected devices.",
+      "url": "https://aulama.org/products/aulama-vpn/"
+    },
+    {
+      "id": "stock",
+      "name": "Aulama Stock",
+      "icon": "stock.png",
+      "platforms": "Web · Invite only",
+      "text": "Explore Hong Kong and US stocks, charts, volume and news.",
+      "url": "https://aulama.org/products/aulama-stock/"
+    }
+  ]
 }

@@ -1,54 +1,54 @@
 <p align="right"><a href="https://github.com/siumiu1968"><img src="assets/lang-zh-off.svg" height="40" alt="中文"></a><a href="README.en.md"><img src="assets/lang-en-on.svg" height="40" alt="English (this page)"></a></p>
 
-<a href="https://aulama.org"><img src="assets/header-en.svg" width="100%" alt="siumiu1968: building apps I use every day. A cherry blossom coast, with a dialogue box typing out an introduction."></a>
+<a href="https://aulama.org"><img src="assets/header-en.svg" width="100%" alt="siumiu1968 — I build apps I use every day"></a>
 
-### Hi, I'm siumiu1968
+### Hi, I’m siumiu1968
 
-I'm building **[Aulama](https://aulama.org)**, a family of apps I use every day. Watch anime and TV, catch the bus, translate, research stocks and talk with AI, all with one Aulama ID.
+I build **[Aulama](https://aulama.org/)**, a set of apps I use every day. Aulama Bus works out when to leave based on how long it takes to walk to the stop. Aulama Anime lets me start an episode on my phone and finish it on the TV.
 
-I make every part myself, from design and animation to the Android, Android TV and Mac apps and the websites and servers behind them. What matters most to me is how they feel to use: a press on the remote should answer right away, animation should be smooth, and every screen should look good.
+I design the interfaces, write the apps and run the servers. Two of my video projects are [AniLuma4K](https://github.com/siumiu1968/AniLuma4K), which sharpens anime as it plays, and [Intro / Outro Detector](https://github.com/siumiu1968/intro-outro-detector), which compares episodes to find where the intro and credits start and end.
 
-<img src="assets/numbers-en.svg" width="100%" alt="8 Aulama products, 7 platforms, over 1,200 GitHub contributions this year, 1 account for every product.">
-
-**Working on now**
-
-- 🎞️ **AniLuma4K**: upscales anime to 4K in the browser in real time, then converts it to HDR, tuned to save power on Apple Silicon
-- 🍎 Mac, iPhone, iPad and Windows apps for Aulama products, all built from one codebase
-- 🤖 Writing code with Codex and Claude Code, and building tools to manage them
+<img src="assets/numbers-en.svg" width="100%" alt="10 demos and 8 featured projects in Traditional Chinese and English.">
 
 <img src="assets/title-products-en.svg" width="100%" alt="Aulama Products">
 
-Each card is set on the product's own artwork, with a demo of its interface playing in the middle. Click a card to learn more.
+Choose a card for details or downloads. Sign in with the same Aulama ID to continue watching on the web or on [Android TV](https://github.com/siumiu1968/AulamaAnime_TV/releases/latest).
 
 <p align="center">
-<a href="https://aulama.org/products/aulama-anime/"><img src="assets/demos/anime-en.webp" width="49%" alt="Aulama Anime: follow shows, skip intros and outros, and enhance video with Anime4K and AI HDR. (demo)"></a>
-<a href="https://aulama.org/products/aulama-chat/"><img src="assets/demos/chat-en.webp" width="49%" alt="Aulama Chat: talk with many AI models and work with files and projects. (demo)"></a>
-<a href="https://aulama.org/products/aulama-translate/"><img src="assets/demos/translate-en.webp" width="49%" alt="Aulama Translate: translate text, photos and live speech, or snap a photo to translate it. (demo)"></a>
-<a href="https://aulama.org/products/bus-intelligence/"><img src="assets/demos/bus-en.webp" width="49%" alt="Aulama Bus: live bus, metro and minibus arrivals, with a reminder when it is time to leave. (demo)"></a>
-<a href="https://aulama.org/products/aulama-tv/"><img src="assets/demos/tv-en.webp" width="49%" alt="Aulama TV: live channels and a TV guide, always on the smoothest line. (demo)"></a>
-<a href="https://aulama.org/products/tv-plus/"><img src="assets/demos/tvplus-en.webp" width="49%" alt="TV+: movies and series, with your progress synced on every device. (demo)"></a>
-<a href="https://aulama.org/products/aulama-vpn/"><img src="assets/demos/vpn-en.webp" width="49%" alt="Aulama VPN: an invite-only private network with usage, plans and devices at a glance. (demo)"></a>
-<a href="https://aulama.org/products/aulama-stock/"><img src="assets/demos/stock-en.webp" width="49%" alt="Aulama Stock: a research terminal with multi-market charts, indicators and AI insights. (demo)"></a>
+<a href="https://aulama.org/products/aulama-anime/"><img src="assets/demos/anime-en.webp" width="49%" alt="Aulama Anime — Resume an episode and skip the intro or credits."></a>
+<a href="https://github.com/siumiu1968/AulamaAnime_TV"><img src="assets/demos/androidtv-en.webp" width="49%" alt="Aulama Anime TV — Find a series, check its schedule and resume with the remote."></a>
+<a href="https://aulama.org/products/aulama-chat/"><img src="assets/demos/chat-en.webp" width="49%" alt="Aulama Chat — Choose a model and ask questions about project files."></a>
+<a href="https://aulama.org/products/aulama-translate/"><img src="assets/demos/translate-en.webp" width="49%" alt="Aulama Translate — Translate text, images or a live conversation."></a>
+<a href="https://github.com/siumiu1968/transcomic"><img src="assets/demos/transcomic-en.webp" width="49%" alt="TransComic — Translate comic panels and compare them with the original."></a>
+<a href="https://aulama.org/products/bus-intelligence/"><img src="assets/demos/bus-en.webp" width="49%" alt="Aulama Bus — Check bus, minibus and MTR arrivals before heading out."></a>
+<a href="https://aulama.org/products/aulama-tv/"><img src="assets/demos/tv-en.webp" width="49%" alt="Aulama TV — Find live channels, save favourites and check what’s on."></a>
+<a href="https://aulama.org/products/tv-plus/"><img src="assets/demos/tvplus-en.webp" width="49%" alt="Aulama TV+ — Save films and series, then keep watching on another device."></a>
+<a href="https://aulama.org/products/aulama-vpn/"><img src="assets/demos/vpn-en.webp" width="49%" alt="Aulama VPN — Review daily traffic, subscriptions and connected devices."></a>
+<a href="https://aulama.org/products/aulama-stock/"><img src="assets/demos/stock-en.webp" width="49%" alt="Aulama Stock — Explore Hong Kong and US stocks, charts, volume and news."></a>
 </p>
 
-<p align="center"><sub>One Aulama ID works across every product. VPN and Stock are invite only. All demo content is fictional.</sub></p>
+<sub>Web recordings use sample accounts, catalogues, market data and a silent test clip. The TV recording comes from the Aulama Anime TV tour. VPN and Stock are invite-only.</sub>
+
+[Get TransComic for Android](https://aulama.org/transcomic-downloads/) · [Preview the network speed test](https://aulama.org/products/speed-test/)
 
 <img src="assets/title-repos-en.svg" width="100%" alt="Open Source">
 
 <p align="center">
-<a href="https://github.com/siumiu1968/AniLuma4K"><img src="assets/repo-aniluma4k-en.svg" width="49%" alt="AniLuma4K: upscales anime to 4K in the browser in real time, then converts it to HDR."></a>
-<a href="https://github.com/siumiu1968/LidPulse"><img src="assets/repo-lidpulse-en.svg" width="49%" alt="LidPulse: controls the glowing Apple logo on the back of a MacBook Pro."></a>
-<a href="https://github.com/siumiu1968/codex-accounts"><img src="assets/repo-codex-accounts-en.svg" width="49%" alt="Codex Accounts: use several Codex accounts at once on a Mac."></a>
-<a href="https://github.com/siumiu1968/AulamaAnime_TV"><img src="assets/repo-anime-tv-en.svg" width="49%" alt="Aulama Anime TV: an anime app for Android TV and Google TV."></a>
-<a href="https://github.com/siumiu1968/Aulama_TV"><img src="assets/repo-aulama-tv-en.svg" width="49%" alt="Aulama TV: a live TV player for Android TV."></a>
-<a href="https://github.com/siumiu1968/transcomic"><img src="assets/repo-transcomic-en.svg" width="49%" alt="TransComic: a comic translation studio."></a>
+<a href="https://github.com/siumiu1968/AniLuma4K"><img src="assets/repo-aniluma4k-en.svg" width="49%" alt="AniLuma4K — Upscale anime with adaptive HDR on the web or play it in 4K locally on Android TV."></a>
+<a href="https://github.com/siumiu1968/LidPulse"><img src="assets/repo-lidpulse-en.svg" width="49%" alt="LidPulse — Adjust the lid logo on supported MacBook Pro models or use it to show an AI task’s status."></a>
+<a href="https://github.com/siumiu1968/codex-accounts"><img src="assets/repo-codex-accounts-en.svg" width="49%" alt="Codex Accounts — Switch Codex accounts on Mac, check usage and continue conversations across accounts."></a>
+<a href="https://github.com/siumiu1968/AulamaAnime_TV"><img src="assets/repo-anime-tv-en.svg" width="49%" alt="Aulama Anime TV — Browse by genre or weekly schedule, then resume an episode from your watch history."></a>
+<a href="https://github.com/siumiu1968/Aulama_TV"><img src="assets/repo-aulama-tv-en.svg" width="49%" alt="Aulama TV — Keep favourite channels together and use the remote to switch channels or see what’s next."></a>
+<a href="https://github.com/siumiu1968/transcomic"><img src="assets/repo-transcomic-en.svg" width="49%" alt="TransComic — Detect text with OCR, put translations back into panels and compare both editions."></a>
+<a href="https://github.com/siumiu1968/intro-outro-detector"><img src="assets/repo-intro-outro-detector-en.svg" width="49%" alt="Intro / Outro Detector — Compare episodes in a season to locate recurring intros and end credits."></a>
+<a href="https://github.com/siumiu1968/DictationFix"><img src="assets/repo-dictationfix-en.svg" width="49%" alt="DictationFix — Restart speech and audio services when dictation stops responding on macOS."></a>
 </p>
 
-**Open source contribution**: added a springy TabBar animation to [glisse](https://github.com/0kzh/glisse), which brings iOS 26 Liquid Glass to the web (⭐ 2.5k). [PR #9](https://github.com/0kzh/glisse/pull/9) is waiting for review.
+I also proposed a [spring animation for the tab bar in glisse](https://github.com/0kzh/glisse/pull/9).
 
-<img src="assets/title-year-en.svg" width="100%" alt="My 2026">
+<img src="assets/title-year-en.svg" width="100%" alt="Project Timeline">
 
-<p align="center"><img src="assets/timeline-en.svg" width="82%" alt="2026: April, Aulama TV and Aulama Anime TV; May, Codex Accounts; July, the Android apps for Anime and Chat; August, TransComic; September, the Aulama website and Aulama Bus; October, TV+, Aulama VPN and the admin console; November, LidPulse, the Stock terminal and Translate; December, AniLuma4K and the Mac, iPhone and Windows apps."></p>
+<p align="center"><img src="assets/timeline-en.svg" width="82%" alt="Projects in 2026 — Apr Aulama TV, Aulama Anime TV. May Codex Accounts. Jul Anime for Android, Chat for Android. Aug TransComic. Sep Aulama website, Aulama Bus. Oct Aulama TV+, Aulama VPN, Admin console. Nov LidPulse, Stock, Translate. Dec AniLuma4K, DictationFix, Skip Detection."></p>
 
 <img src="assets/title-stack-en.svg" width="100%" alt="Toolbox">
 
@@ -56,12 +56,6 @@ Each card is set on the product's own artwork, with a demo of its interface play
 
 <img src="assets/title-contact-en.svg" width="100%" alt="Get in Touch">
 
-🌐 [aulama.org](https://aulama.org) · ✉️ [support@aulama.org](mailto:support@aulama.org) · 🗂️ [All public repositories](https://github.com/siumiu1968?tab=repositories)
+[aulama.org](https://aulama.org/)　·　[support@aulama.org](mailto:support@aulama.org)　·　[All public repositories](https://github.com/siumiu1968?tab=repositories)
 
-<a href="https://aulama.org"><img src="assets/farewell-en.svg" width="100%" alt="Thanks for visiting. Come see my work at aulama.org. Aurora and cherry blossoms under the night sky."></a>
-
-<details>
-<summary>🎵 There's an easter egg here. Click to see it</summary>
-<br>
-<img src="https://github.com/poteto/poteto/blob/master/nice.gif?raw=true" alt="Rick Astley dancing GIF" width="100%">
-</details>
+<a href="https://aulama.org/"><img src="assets/farewell-en.svg" width="100%" alt="Thanks for visiting. See more of my work at aulama.org."></a>

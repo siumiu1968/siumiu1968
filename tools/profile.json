@@ -3,49 +3,44 @@
   "kicker": "AULAMA  ·  APPS & EVERYDAY TOOLS",
   "typing": [
     "開發自己每天都會使用的 App",
-    "動漫・電視・巴士・翻譯・股票",
-    "從設計、App 到伺服器",
-    "一個 Aulama ID，暢用所有產品"
+    "出門查車，回家在電視上追番",
+    "從介面設計到伺服器維護",
+    "也為自己的 Mac 開發小工具"
   ],
   "platforms": [
-    "macOS",
-    "iOS",
-    "iPadOS",
+    "Web",
     "Android",
     "Android TV",
-    "Windows",
-    "Web"
+    "macOS"
   ],
   "orbit": [
     [
       "anime",
-      "tv",
-      "tvplus",
-      "chat"
+      "androidtv",
+      "chat",
+      "translate",
+      "transcomic"
     ],
     [
-      "translate",
       "bus",
+      "tv",
+      "tvplus",
       "vpn",
       "stock"
     ]
   ],
   "numbers": [
     {
+      "value": "10",
+      "label": "個操作示範"
+    },
+    {
       "value": "8",
-      "label": "個 Aulama 產品"
+      "label": "個精選開源專案"
     },
     {
-      "value": "7",
-      "label": "個平台"
-    },
-    {
-      "value": "1,200+",
-      "label": "次 GitHub 貢獻（近一年）"
-    },
-    {
-      "value": "1",
-      "label": "個帳戶通用所有產品"
+      "value": "2",
+      "label": "種語言"
     }
   ],
   "products": [
@@ -53,72 +48,80 @@
       "id": "anime",
       "name": "Aulama Anime",
       "icon": "anime.png",
-      "accent": "#7c8cff",
-      "platforms": "Web · Android · Android TV",
-      "text": "追番、跳過片頭片尾，\n以 Anime4K 與 AI HDR 增強畫質。",
+      "platforms": "Web · Android · macOS",
+      "text": "從上次停下來的地方續播，跳過片頭片尾。",
       "url": "https://aulama.org/products/aulama-anime/"
+    },
+    {
+      "id": "androidtv",
+      "name": "Aulama Anime TV",
+      "icon": "androidtv.png",
+      "platforms": "Android TV · Google TV",
+      "text": "用遙控器找新番、查時間表，接著看上一集。",
+      "url": "https://github.com/siumiu1968/AulamaAnime_TV"
     },
     {
       "id": "chat",
       "name": "Aulama Chat",
       "icon": "chat.png",
-      "accent": "#ff5aa5",
       "platforms": "Web · Android",
-      "text": "與多款 AI 模型對話，\n處理檔案與專案。",
+      "text": "選擇模型，帶著檔案和專案內容一起提問。",
       "url": "https://aulama.org/products/aulama-chat/"
     },
     {
       "id": "translate",
-      "name": "Translate",
+      "name": "Aulama Translate",
       "icon": "translate.png",
-      "accent": "#2ec8ff",
       "platforms": "Web",
-      "text": "文字、圖片與即時語音翻譯，\n拍照即可翻譯。",
+      "text": "貼上文字、上傳圖片，或直接開口說話。",
       "url": "https://aulama.org/products/aulama-translate/"
+    },
+    {
+      "id": "transcomic",
+      "name": "TransComic",
+      "icon": "transcomic.png",
+      "platforms": "Web · Android",
+      "text": "辨識漫畫對白、翻譯嵌字，對照原文閱讀。",
+      "url": "https://github.com/siumiu1968/transcomic"
     },
     {
       "id": "bus",
       "name": "Aulama Bus",
       "icon": "bus.png",
-      "accent": "#ff9a3c",
       "platforms": "Web · Android",
-      "text": "巴士、港鐵與小巴實時到站，\n適時提醒你出門。",
+      "text": "查巴士、小巴和港鐵到站時間，預算幾點出門。",
       "url": "https://aulama.org/products/bus-intelligence/"
     },
     {
       "id": "tv",
       "name": "Aulama TV",
       "icon": "tv.png",
-      "accent": "#5aa0ff",
       "platforms": "Web · Android · Android TV",
-      "text": "直播頻道與節目表，\n自動選擇最順暢的線路。",
+      "text": "搜尋直播頻道，收藏常看的台，再查節目表。",
       "url": "https://aulama.org/products/aulama-tv/"
     },
     {
       "id": "tvplus",
-      "name": "TV+",
+      "name": "Aulama TV+",
       "icon": "tvplus.png",
-      "accent": "#c06bff",
       "platforms": "Web · Android · Android TV",
-      "text": "電影與劇集，\n觀看進度在每部裝置同步。",
+      "text": "收藏電影和劇集，換部裝置也能接著看。",
       "url": "https://aulama.org/products/tv-plus/"
     },
     {
       "id": "vpn",
       "name": "Aulama VPN",
-      "icon": "vpn.png",
-      "accent": "#3f86ff",
+      "icon": "vpn.svg",
       "platforms": "Web · 受邀制",
-      "text": "受邀制私人網絡，\n用量、訂閱與裝置一目了然。",
+      "text": "查看每日流量，管理訂閱和已連接的裝置。",
       "url": "https://aulama.org/products/aulama-vpn/"
     },
     {
       "id": "stock",
       "name": "Aulama Stock",
       "icon": "stock.png",
-      "accent": "#9aa3fa",
       "platforms": "Web · 受邀制",
-      "text": "多市場 K 線、技術指標\n與 AI 解讀的研究終端。",
+      "text": "搜尋港股和美股，對照走勢、成交量和新聞。",
       "url": "https://aulama.org/products/aulama-stock/"
     }
   ],
@@ -129,11 +132,8 @@
       "draw": "aniluma",
       "accent": "#8f7cff",
       "language": "JavaScript",
-      "where": "WebGPU · WGSL",
-      "version": "v0.1.0",
-      "stars": 1,
-      "badge": "最新",
-      "text": "在瀏覽器即時將動畫提升至 4K，再轉換為 HDR。\nApple M5 Max 上每焦耳多處理 32% 畫格。",
+      "where": "WebGPU · Android TV",
+      "text": "在瀏覽器即時放大動畫並調整 HDR，\n也能在 Android TV 本機提升至 4K。",
       "url": "https://github.com/siumiu1968/AniLuma4K",
       "scene": "r-blue"
     },
@@ -144,9 +144,7 @@
       "accent": "#ff8a5c",
       "language": "Swift",
       "where": "macOS",
-      "version": "v1.2.1",
-      "stars": 3,
-      "text": "控制 MacBook Pro 背面發光的 Apple 標誌：\n呼吸、隨音樂跳動，或作為 AI 助手的狀態燈。",
+      "text": "在支援的 MacBook Pro 上調整機背標誌亮度，\n也可用燈光顯示 AI 助手的工作狀態。",
       "url": "https://github.com/siumiu1968/LidPulse",
       "scene": "r-rain-blue"
     },
@@ -157,22 +155,18 @@
       "accent": "#5ad1a0",
       "language": "Swift",
       "where": "macOS",
-      "version": "v4.0.2",
-      "stars": 8,
-      "text": "在 Mac 上同時使用多個 Codex 帳戶：獨立視窗、\n每分鐘更新額度、用量分析與 13 款主題。",
+      "text": "在 Mac 上切換 Codex 帳戶，查看剩餘額度，\n並在不同帳戶之間接續對話。",
       "url": "https://github.com/siumiu1968/codex-accounts",
       "scene": "p-codex"
     },
     {
       "id": "anime-tv",
       "name": "Aulama Anime TV",
-      "icon": "anime.png",
+      "icon": "androidtv.png",
       "accent": "#7c8cff",
       "language": "Kotlin",
       "where": "Android TV · Google TV",
-      "version": "v3.3.7",
-      "stars": 23,
-      "text": "為遙控器設計的電視動漫 App：中文搜尋、\n追番時間表，一鍵跳過片頭片尾。",
+      "text": "用遙控器瀏覽分類和每週時間表，\n從觀看紀錄直接回到上次播放的位置。",
       "url": "https://github.com/siumiu1968/AulamaAnime_TV",
       "scene": "r-sunset"
     },
@@ -183,25 +177,43 @@
       "accent": "#5aa0ff",
       "language": "Kotlin",
       "where": "Android TV · Android",
-      "version": "v2.8.0",
-      "stars": 6,
-      "text": "電視直播播放器：智能選線、節目表同步，\n英文直播更提供即時字幕。",
+      "text": "把常看的直播頻道放進收藏，\n用遙控器切台或查看下一個節目。",
       "url": "https://github.com/siumiu1968/Aulama_TV",
       "scene": "r-golden"
     },
     {
       "id": "transcomic",
       "name": "TransComic",
-      "icon": "transcomic.svg",
-      "accent": "#ef5a58",
+      "icon": "transcomic.png",
+      "accent": "#ffcb36",
       "language": "TypeScript",
-      "where": "Web",
-      "text": "漫畫翻譯工作台：以 OCR 擷取對白、AI 翻譯、\n自動嵌字，手機與電腦皆可閱讀。",
+      "where": "Web · Android",
+      "text": "用 OCR 找出漫畫對白，翻譯後嵌回原圖，\n在電腦和手機上對照原文閱讀。",
       "url": "https://github.com/siumiu1968/transcomic",
       "scene": "p-studio"
+    },
+    {
+      "id": "intro-outro-detector",
+      "name": "Intro / Outro Detector",
+      "icon": "detector.svg",
+      "language": "Python",
+      "where": "FFmpeg",
+      "scene": "r-dew-blue",
+      "url": "https://github.com/siumiu1968/intro-outro-detector",
+      "text": "比對同一季多集的聲畫特徵，\n找出重複的片頭和片尾時段。"
+    },
+    {
+      "id": "dictationfix",
+      "name": "DictationFix",
+      "icon": "dictation.svg",
+      "language": "Swift",
+      "where": "macOS",
+      "scene": "r-harbour",
+      "url": "https://github.com/siumiu1968/DictationFix",
+      "text": "Mac 聽寫突然沒有反應時，\n重新啟動語音和音訊服務。"
     }
   ],
-  "timelineTitle": "2026  ·  這一年的作品",
+  "timelineTitle": "2026 年開發紀錄",
   "timeline": [
     {
       "month": "4 月",
@@ -212,7 +224,7 @@
         },
         {
           "name": "Aulama Anime TV",
-          "icon": "anime.png"
+          "icon": "androidtv.png"
         }
       ]
     },
@@ -229,11 +241,11 @@
       "month": "7 月",
       "items": [
         {
-          "name": "Anime Android App",
+          "name": "Anime 手機版",
           "icon": "anime.png"
         },
         {
-          "name": "Chat Android",
+          "name": "Chat 手機版",
           "icon": "chat.png"
         }
       ]
@@ -243,7 +255,7 @@
       "items": [
         {
           "name": "TransComic",
-          "icon": "transcomic.svg"
+          "icon": "transcomic.png"
         }
       ]
     },
@@ -264,12 +276,12 @@
       "month": "10 月",
       "items": [
         {
-          "name": "TV+",
+          "name": "Aulama TV+",
           "icon": "tvplus.png"
         },
         {
           "name": "Aulama VPN",
-          "icon": "vpn.png"
+          "icon": "vpn.svg"
         },
         {
           "name": "管理後台"
@@ -284,7 +296,7 @@
           "icon": "lidpulse.png"
         },
         {
-          "name": "Stock 終端",
+          "name": "Stock",
           "icon": "stock.png"
         },
         {
@@ -300,7 +312,12 @@
           "name": "AniLuma4K"
         },
         {
-          "name": "Mac · iPhone · Windows App"
+          "name": "DictationFix",
+          "icon": "dictation.svg"
+        },
+        {
+          "name": "片頭片尾偵測",
+          "icon": "detector.svg"
         }
       ]
     }
@@ -391,7 +408,7 @@
   "titles": {
     "products": "Aulama 產品",
     "repos": "開源作品",
-    "year": "2026 年",
+    "year": "開發紀錄",
     "stack": "常用工具",
     "contact": "聯絡我"
   },
