@@ -8,7 +8,7 @@ The folder holds aulama-fredoka.ttf and resource-han-rounded-hk-heavy.ttf (both 
 profile.json, and scenes/*.webp (the home page's scene pictures, cropped). Every picture carries its own fonts and
 images, so nothing is fetched when the page is shown. The product cards in assets/demos are recorded separately.
 """
-import base64, html, io, json, math, os, random, re, subprocess, sys, tempfile
+import base64, html, io, json, math, os, random, subprocess, sys, tempfile
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
@@ -18,7 +18,7 @@ SRC = os.path.abspath(sys.argv[1])
 OUT = os.path.join(ROOT, "assets")
 LOCALE = sys.argv[2] if len(sys.argv) > 2 else "zh"
 DATA = json.load(open(os.path.join(ROOT, "tools", "profile.json" if LOCALE == "zh" else "profile.%s.json" % LOCALE), encoding="utf-8"))
-COLON, COMMA = ("：", "，") if LOCALE == "zh" else (": ", ", ")
+COLON = "：" if LOCALE == "zh" else ": "
 os.makedirs(OUT, exist_ok=True)
 
 # ---- fonts: a weight of Fredoka for Latin text, Resource Han Rounded for Chinese
@@ -37,15 +37,6 @@ def advance(ch, size):
 
 def width(text, size, spacing=0):
     return sum(advance(c, size) for c in text) + spacing * size * max(0, len(text) - 1)
-
-def width_h(text, size):
-    """Width of text set in the .h class, where Resource Han Rounded comes first for the characters it is given
-    (Chinese, the space and the middle dot, which it draws full width) and Fredoka draws the rest."""
-    total = 0
-    for c in text:
-        glyph = CMAPS["H"].get(ord(c)) if (ord(c) > 0x2000 or c in " ·") else None
-        total += han["hmtx"][glyph][0] / han["head"].unitsPerEm * size if glyph else advance(c, size)
-    return total
 
 def font_faces(used):
     """@font-face rules holding only the characters this picture shows."""
@@ -79,21 +70,13 @@ def icon(name, size=176):
     CACHE[key] = uri
     return uri
 
-def inline(name, x, y, width, tag):
-    """An SVG from the source folder drawn in place, so it stays sharp at any size. `tag` keeps its ids apart from the picture's."""
-    art = open(os.path.join(SRC, name), encoding="utf-8").read()
-    box = [float(v) for v in re.search(r'viewBox="([^"]+)"', art).group(1).split()]
-    inner = re.sub(r"\s*\n\s*", "", art[art.index(">") + 1:art.rindex("</svg>")])
-    inner = re.sub(r'(\bid="|url\(#)([\w-]+)', r"\g<1>%s-\2" % tag, inner)
-    return '<svg x="%g" y="%g" width="%g" height="%.2f" viewBox="%s">%s</svg>' % (x, y, width, width * box[3] / box[2], " ".join("%g" % v for v in box), inner)
-
 def scene(name):
     """One of the home page's scenes, already cropped and compressed (src/scenes)."""
     return "data:image/webp;base64," + base64.b64encode(open(os.path.join(SRC, "scenes", name + ".webp"), "rb").read()).decode()
 
 def esc(text): return html.escape(text, quote=True)
 
-NAVY, INK = "#1f2d55", "#ffffff"
+NAVY = "#1f2d55"
 COMMON = """
 .f{font-family:F,H,"PingFang HK","Microsoft JhengHei",sans-serif;font-weight:600}
 .h{font-family:H,F,"PingFang HK","Microsoft JhengHei",sans-serif}
@@ -117,11 +100,12 @@ def document(name, w, h, body, style, text, label):
     open(os.path.join(OUT, name), "w", encoding="utf-8").write(svg)
     print("%-26s %6.1f KB" % (name, len(svg.encode()) / 1024))
 
-# Shared shapes: a cherry blossom petal, a whole blossom, and a four-point sparkle.
+# Shared shapes for the timeline.
 PETAL = '<path id="petal" d="M0,10 C-4.5,7 -6.6,1 -5.6,-4.4 C-5,-7.6 -3.4,-9.6 -1.6,-10 L0,-7.6 L1.6,-10 C3.4,-9.6 5,-7.6 5.6,-4.4 C6.6,1 4.5,7 0,10 Z" fill="url(#petalfill)"/>'
 PETAL_FILL = '<radialGradient id="petalfill" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#fff6fa"/><stop offset=".55" stop-color="#ffc3dc"/><stop offset="1" stop-color="#ff8fbd"/></radialGradient>'
 BLOSSOM = ('<g id="blossom">' + "".join('<use href="#petal" xlink:href="#petal" transform="rotate(%d) translate(0,-9) rotate(180)"/>' % (k * 72) for k in range(5)) +
            '<circle r="3.2" fill="#ffe08a"/></g>')
+
 SPARK = '<path id="spark" d="M0,-12 C1,-3 3,-1 12,0 C3,1 1,3 0,12 C-1,3 -3,1 -12,0 C-3,-1 -1,-3 0,-12 Z" fill="#fff"/>'
 
 def petals(rng, count, w, h, scale=(0.8, 1.6), opacity=0.92):
@@ -139,170 +123,36 @@ def petals(rng, count, w, h, scale=(0.8, 1.6), opacity=0.92):
                rng.choice(["normal", "reverse"]), k, opacity))
     return "".join(out)
 
-def sparkles(rng, spots, size=(0.5, 1.1)):
-    return "".join('<g transform="translate(%.0f %.0f) scale(%.2f)"><use class="tw" style="animation-delay:-%.1fs;animation-duration:%.1fs" href="#spark" xlink:href="#spark"/></g>'
-                   % (x, y, rng.uniform(*size), rng.uniform(0, 4), rng.uniform(2.6, 5)) for x, y in spots)
-
 DEFS = "<defs>" + PETAL_FILL + PETAL + BLOSSOM + SPARK + "</defs>"
 
-# ---- the header: the cherry blossom coast, with a game-style dialogue box that types
-
-def header():
-    w, h = 1280, 560
-    rng = random.Random(1968)
-    phrases = DATA["typing"]
-    text = DATA["name"] + DATA["kicker"] + "".join(phrases) + "".join(DATA["platforms"]) + DATA["speaker"]
-    body = [DEFS, '<defs><clipPath id="card"><rect width="%d" height="%d" rx="30"/></clipPath>' % (w, h),
-            '<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#0a1c4d" stop-opacity=".5"/><stop offset=".55" stop-color="#0a1c4d" stop-opacity="0"/></linearGradient>',
-            '<linearGradient id="foot" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0a1c4d" stop-opacity="0"/><stop offset="1" stop-color="#0a1c4d" stop-opacity=".35"/></linearGradient>',
-            '<filter id="lift" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0b1d55" flood-opacity=".45"/></filter>',
-            '<filter id="soft" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0b1d55" flood-opacity=".28"/></filter>',
-            '</defs><g clip-path="url(#card)">']
-    body.append('<image class="kb" href="%s" xlink:href="%s" x="-30" y="-14" width="1340" height="586" preserveAspectRatio="xMidYMid slice"/>' % ((scene("hero"),) * 2))
-    body.append('<rect width="%d" height="%d" fill="url(#shade)"/><rect width="%d" height="%d" fill="url(#foot)"/>' % (w, h, w, h))
-    # light where the sun breaks through the clouds
-    body.append(sparkles(rng, [(742, 64), (790, 118), (700, 132), (860, 86), (640, 70)]))
-    # who
-    x0 = 64
-    kicker_w = width(DATA["kicker"], 15, .3) + 52
-    body.append('<rect x="%d" y="84" width="%.0f" height="38" rx="19" fill="#fff" fill-opacity=".82"/>' % (x0, kicker_w))
-    body.append('<g transform="translate(%d 103) scale(.62)"><use class="spin" href="#blossom" xlink:href="#blossom"/></g>' % (x0 + 20))
-    body.append('<text class="f" x="%d" y="109" font-size="15" letter-spacing="4.5" fill="%s">%s</text>' % (x0 + 38, NAVY, esc(DATA["kicker"])))
-    body.append('<text class="f" x="%d" y="226" font-size="104" fill="#fff" stroke="#2457e6" stroke-width="10" stroke-linejoin="round" paint-order="stroke" filter="url(#lift)">%s</text>'
-                % (x0 - 6, esc(DATA["name"])))
-    x = x0
-    for i, name in enumerate(DATA["platforms"]):
-        pw = width(name, 15, .03) + 30
-        body.append('<rect x="%.0f" y="256" width="%.0f" height="34" rx="17" fill="#fff" fill-opacity=".8"/><text class="f" x="%.1f" y="278" font-size="15" fill="%s" text-anchor="middle">%s</text>'
-                    % (x, pw, x + pw / 2, NAVY, esc(name)))
-        x += pw + 9
-    # the dialogue box
-    bx, by, bw, bh = 56, 386, 790, 132
-    body.append('<g filter="url(#soft)"><rect x="%d" y="%d" width="%d" height="%d" rx="26" fill="#fff" fill-opacity=".9"/></g>' % (bx, by, bw, bh))
-    body.append('<rect x="%d" y="%d" width="%d" height="%d" rx="20" fill="none" stroke="#ff8cbd" stroke-opacity=".75" stroke-width="2.5"/>' % (bx + 8, by + 8, bw - 16, bh - 16))
-    tag_w = width(DATA["speaker"], 20) + 44
-    body.append('<rect x="%d" y="%d" width="%.0f" height="42" rx="21" fill="#ff5c9e"/><text class="f" x="%.1f" y="%d" font-size="20" fill="#fff" text-anchor="middle">%s</text>'
-                % (bx + 30, by - 22, tag_w, bx + 30 + tag_w / 2, by + 6, esc(DATA["speaker"])))
-    cycle, size = 5.0, 34
-    total = cycle * len(phrases)
-    style = []
-    tx, ty = bx + 46, by + 84
-    # Chinese lines are set Resource Han Rounded first; English ones Fredoka first, so the middle dot stays narrow.
-    typed, measure = ("h", width_h) if LOCALE == "zh" else ("e", width)
-    for i, phrase in enumerate(phrases):
-        n, wide = len(phrase), measure(phrase, size)
-        type_end, hold_end, gone = 1.5 / total * 100, (cycle - 0.7) / total * 100, cycle / total * 100
-        # One step per letter, each as wide as that letter, so Latin words are never cut through a letter.
-        edges = [measure(phrase[:k], size) for k in range(n + 1)]
-        hop = "animation-timing-function:step-end"
-        wipe = "".join("%.2f%%{transform:scaleX(%.4f);%s}" % (type_end * k / n, edges[k] / (wide + 4), hop) for k in range(n))
-        caret = "".join("%.2f%%{transform:translateX(%.1fpx);opacity:1;%s}" % (type_end * k / n, edges[k] + (8 if k else 0), hop) for k in range(1, n))
-        style.append("@keyframes t%d{%s%.2f%%{transform:scaleX(1)}%.2f%%{transform:scaleX(1)}%.2f%%,100%%{transform:scaleX(0)}}" % (i, wipe, type_end, hold_end, gone))
-        style.append("@keyframes c%d{0%%{transform:translateX(0);opacity:0;%s}.01%%{opacity:1;%s}%s%.2f%%{transform:translateX(%.1fpx);opacity:1}%.2f%%{transform:translateX(%.1fpx);opacity:1}%.2f%%{transform:translateX(0);opacity:1}%.2f%%,100%%{opacity:0}}"
-                     % (i, hop, hop, caret, type_end, wide + 8, hold_end, wide + 8, gone, gone + 0.01))
-        style.append(".p%d .wipe{animation:t%d %.0fs steps(%d) %.1fs infinite both}.p%d .caret{animation:c%d %.0fs steps(%d) %.1fs infinite both}"
-                     % (i, i, total, n, i * cycle - 1.6, i, i, total, n, i * cycle - 1.6))
-        body.append('<g class="p%d"><clipPath id="clip%d"><rect class="wipe" x="%d" y="%d" width="%.0f" height="54"/></clipPath>' % (i, i, tx, ty - 40, wide + 4))
-        body.append('<text class="%s typed" clip-path="url(#clip%d)" x="%d" y="%d" font-size="%d" fill="%s">%s</text>' % (typed, i, tx, ty, size, NAVY, esc(phrase)))
-        body.append('<rect class="caret" x="%d" y="%d" width="4" height="38" rx="2" fill="#ff5c9e"/></g>' % (tx + 2, ty - 32))
-    body.append('<path class="next" d="M%d %d l11 0 l-5.5 8 z" fill="#ff5c9e"/>' % (bx + bw - 44, by + bh - 36))
-    body.append(petals(rng, 30, w, h))
-    body.append("</g>")
-    css = """
-.wipe{transform-box:fill-box;transform-origin:left}
-.typed{font-kerning:none;font-variant-ligatures:none;font-feature-settings:"kern" 0,"liga" 0}
-.e{font-family:F,H,"PingFang HK","Microsoft JhengHei",sans-serif}
-.next{animation:nudge 1.1s ease-in-out infinite}@keyframes nudge{50%{transform:translateY(4px);opacity:.45}}
-""" + "".join(style)
-    document("header.svg", w, h, "".join(body), css, text, DATA["name"] + COLON + phrases[0])
-
-# ---- section titles: rounded words with a white edge, a turning blossom, and petals
-
-def title(key, words):
-    w, h = 1280, 104
-    rng = random.Random(len(words) * 37 + sum(map(ord, words)))
-    size = 54
-    tw = width(words, size)
-    body = [DEFS, '<defs><linearGradient id="ink" x1="0" x2="1"><stop offset="0" stop-color="#ff5c9e"/><stop offset=".5" stop-color="#8a6cff"/><stop offset="1" stop-color="#2f86ff"/></linearGradient>'
-            '<filter id="lift" x="-5%" y="-30%" width="110%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0b1d55" flood-opacity=".22"/></filter></defs>']
-    body.append('<g transform="translate(34 54) scale(1.6)"><use class="spin" style="animation-duration:12s" href="#blossom" xlink:href="#blossom"/></g>')
-    body.append('<text class="h" x="72" y="74" font-size="%d" fill="url(#ink)" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke" filter="url(#lift)">%s</text>' % (size, esc(words)))
-    # a ribbon of petals trailing after the words
-    start = 72 + tw + 30
-    for k in range(7):
-        x = start + k * 46 + rng.uniform(-8, 8); y = 52 + math.sin(k * 1.3) * 16
-        body.append('<g transform="translate(%.0f %.0f)"><g style="animation:sway %.1fs ease-in-out -%.1fs infinite alternate"><g class="spin" style="animation-duration:%.1fs">'
-                    '<use href="#petal" xlink:href="#petal" transform="scale(%.2f)" opacity="%.2f"/></g></g></g>'
-                    % (x, y, rng.uniform(2.4, 4), rng.uniform(0, 3), rng.uniform(5, 9), rng.uniform(.9, 1.5), 1 - k * 0.1))
-    document("title-%s.svg" % key, w, h, "".join(body), "", words, words)
-
-# ---- the numbers, on a band of sky
-
-def numbers():
-    w, h, gap, pad = 1280, 210, 16, 18
-    items = DATA["numbers"]
-    pw = (w - 2 * pad - gap * (len(items) - 1)) / len(items)
-    text = "".join(i["label"] + i["value"] for i in items) + "0123456789,+"
-    rng = random.Random(7)
-    body = [DEFS, '<defs><clipPath id="band"><rect width="%d" height="%d" rx="28"/></clipPath>'
-            '<linearGradient id="num" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c9e"/><stop offset=".55" stop-color="#8a6cff"/><stop offset="1" stop-color="#2f86ff"/></linearGradient></defs>' % (w, h)]
-    body.append('<g clip-path="url(#band)"><image class="kb" href="%s" xlink:href="%s" x="-10" y="-10" width="1300" height="244" preserveAspectRatio="xMidYMid slice"/>' % ((scene("sky"),) * 2))
-    css = []
-    for k, item in enumerate(items):
-        x = pad + k * (pw + gap)
-        body.append('<rect x="%.0f" y="%d" width="%.0f" height="%d" rx="22" fill="#fff" fill-opacity=".86"/>' % (x, pad, pw, h - 2 * pad))
-        body.append('<clipPath id="win%d"><rect x="%.0f" y="38" width="%.0f" height="80"/></clipPath><g clip-path="url(#win%d)">' % (k, x, pw, k))
-        size, line = 66, 80
-        value = item["value"]; left = x + (pw - width(value, size)) / 2
-        for j, ch in enumerate(value):
-            adv = advance(ch, size)
-            if ch.isdigit():
-                d = int(ch)
-                column = "".join('<text class="f" x="%.1f" y="%d" font-size="%d" fill="url(#num)" text-anchor="middle">%d</text>' % (left + adv / 2, 104 + line * n, size, n % 10) for n in range(d + 11))
-                css.append("@keyframes r%d_%d{from{transform:translateY(-%dpx)}to{transform:translateY(-%dpx)}}" % (k, j, line * d, line * (d + 10)))
-                body.append('<g style="transform:translateY(-%dpx);animation:r%d_%d 1.9s cubic-bezier(.16,1,.3,1) %.2fs both">%s</g>' % (line * d, k, j, 0.15 + k * 0.18 + j * 0.06, column))
-            else:
-                body.append('<text class="f" x="%.1f" y="104" font-size="%d" fill="url(#num)" text-anchor="middle">%s</text>' % (left + adv / 2, size, esc(ch)))
-            left += adv
-        body.append("</g>")
-        label_size = min(21, 21 * (pw - 32) / width(item["label"], 21))
-        body.append('<text class="h" x="%.0f" y="156" font-size="%s" fill="%s" text-anchor="middle">%s</text>' % (x + pw / 2, ("%.1f" % label_size).rstrip("0").rstrip("."), NAVY, esc(item["label"])))
-    body.append(sparkles(rng, [(60, 30), (430, 196), (860, 22), (1230, 190), (1010, 200)], (0.35, 0.7)))
-    body.append(petals(rng, 8, w, h, (0.7, 1.2)))
-    body.append("</g>")
-    document("numbers.svg", w, h, "".join(body), "".join(css), text, COMMA.join(i["value"] + " " + i["label"] for i in items))
-
-# ---- open source cards: each on a scene of its own
-
-LANG = {"Python": "#3776ab", "Swift": "#f05138", "Kotlin": "#a97bff", "TypeScript": "#3178c6", "JavaScript": "#f1e05a"}
-
-def repo_card(p, index):
-    w, h, r = 620, 320, 30
-    rng = random.Random(index * 11 + 3)
+# Repository cards use a quieter, static crop beneath the product recordings.
+def repo_card(p):
+    w, h = 666, 244
     foot = p["language"] + "  ·  " + p["where"]
     lines = p["text"].split("\n")
-    text = p["name"] + foot + "4KHDR"
-    body = [DEFS, '<defs><clipPath id="c"><rect width="%d" height="%d" rx="%d"/></clipPath>' % (w, h, r),
-            '<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081028" stop-opacity=".1"/><stop offset=".45" stop-color="#081028" stop-opacity=".35"/><stop offset="1" stop-color="#081028" stop-opacity=".86"/></linearGradient>',
-            '<filter id="t" x="-5%" y="-30%" width="110%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity=".55"/></filter></defs>']
-    body.append('<g clip-path="url(#c)"><image class="kb" href="%s" xlink:href="%s" x="-10" y="-8" width="%d" height="%d" preserveAspectRatio="xMidYMid slice"/>' % (scene(p["scene"]), scene(p["scene"]), w + 20, h + 16))
-    body.append('<rect width="%d" height="%d" fill="url(#fade)"/>' % (w, h))
-    body.append(petals(rng, 5, w, h, (0.6, 1.0), 0.8))
-    body.append('<rect x="28" y="28" width="92" height="92" rx="24" fill="#fff" fill-opacity=".9"/>')
+    text = p["name"] + foot + "4KHDR" + "".join(lines)
+    body = ['''<defs><clipPath id="c"><rect width="666" height="244" rx="24"/></clipPath>
+        <linearGradient id="fade" x2="1" y2=".25"><stop stop-color="#06122a" stop-opacity=".97"/>
+        <stop offset=".63" stop-color="#0b1731" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#0b1731" stop-opacity=".54"/></linearGradient></defs>''',
+        f'<g clip-path="url(#c)"><image href="{scene(p["scene"])}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>',
+        f'<rect width="{w}" height="{h}" fill="url(#fade)"/>',
+        '<path d="M604 63l26-26m-23 0h23v23" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4"/>',
+        '<rect x="30" y="27" width="86" height="86" rx="22" fill="#fff"/>']
     if p.get("draw") == "aniluma":
-        body.append('<defs><linearGradient id="k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1fb8ff"/><stop offset=".55" stop-color="#7b5cff"/><stop offset="1" stop-color="#ff4fa3"/></linearGradient></defs>'
-                    '<text class="f" x="74" y="84" font-size="40" fill="url(#k)" text-anchor="middle">4K</text>'
-                    '<rect x="47" y="93" width="54" height="16" rx="8" fill="#ff9d42"/><text class="f" x="74" y="105.5" font-size="11" letter-spacing="1.5" fill="#fff" text-anchor="middle">HDR</text>')
+        body.append('<text class="f" x="73" y="76" font-size="42" fill="#625ce1" text-anchor="middle">4K</text>'
+                    '<text class="f" x="73" y="96" font-size="16" fill="#7b4b00" text-anchor="middle">HDR</text>')
     else:
-        body.append('<image href="%s" xlink:href="%s" x="36" y="36" width="76" height="76"/>' % ((icon(p["icon"]),) * 2))
-    body.append('<text class="f" x="140" y="86" font-size="34" fill="#fff" filter="url(#t)">%s</text>' % esc(p["name"]))
-    for k, line in enumerate(lines):
-        body.append('<text class="s" x="30" y="%d" font-size="23" font-weight="600" fill="#fff" filter="url(#t)">%s</text>' % (206 + k * 34, esc(line)))
-    fw = width(foot, 16) + 46
-    body.append('<rect x="28" y="%d" width="%.0f" height="32" rx="16" fill="#fff" fill-opacity=".9"/><circle cx="47" cy="%d" r="7" fill="%s"/><text class="f" x="61" y="%d" font-size="16" fill="%s">%s</text>'
-                % (h - 56, fw, h - 40, LANG[p["language"]], h - 34, NAVY, esc(foot)))
+        body.append(f'<image href="{icon(p["icon"])}" x="37" y="34" width="72" height="72"/>')
+    body.append(f'<text class="f" x="137" y="65" font-size="38" fill="#fff">{esc(p["name"])}</text>'
+                f'<text class="f" x="139" y="101" font-size="25" fill="#ffdfaa">{esc(foot)}</text>')
+    for i, line in enumerate(lines):
+        size = min(27, 602 / width(line, 1))
+        body.append(f'<text class="f" x="30" y="{169 + i * 39}" font-size="{size:.2f}" fill="#f0f6ff">{esc(line)}</text>')
     body.append("</g>")
-    document("repo-%s.svg" % p["id"], w, h, "".join(body), "", text, p["name"] + COLON + p["text"].replace("\n", " " if LOCALE != "zh" else ""))
+    document("repo-%s.svg" % p["id"], w, h, "".join(body), "", text,
+             p["name"] + COLON + (" " if LOCALE != "zh" else "").join(lines))
+
 
 # ---- the year, month by month, down a sunset
 
@@ -427,64 +277,8 @@ def stack():
     body.append("</g></g>")
     document("stack.svg", w, h, "".join(body), "".join(css), text, "、".join(name for r in rows for name, _ in r))
 
-# ---- goodbye, under the night sky
-
-def farewell():
-    w, h = 1280, 380
-    rng = random.Random(99)
-    words = DATA["farewell"]
-    text = words["title"] + words["line"]
-    body = [DEFS, '<defs><clipPath id="c"><rect width="%d" height="%d" rx="30"/></clipPath>' % (w, h),
-            '<radialGradient id="glow"><stop offset="0" stop-color="#ffd9ec" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9ec" stop-opacity="0"/></radialGradient>',
-            '<filter id="t" x="-5%" y="-30%" width="110%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#060b2a" flood-opacity=".7"/></filter></defs>']
-    body.append('<g clip-path="url(#c)"><image class="kb" href="%s" xlink:href="%s" x="-14" y="-10" width="1308" height="400" preserveAspectRatio="xMidYMid slice"/>' % ((scene("night"),) * 2))
-    body.append('<rect width="%d" height="%d" fill="#0a1033" fill-opacity=".25"/>' % (w, h))
-    body.append(sparkles(rng, [(rng.uniform(30, 1250), rng.uniform(16, 170)) for _ in range(22)], (0.25, 0.6)))
-    # The brand logo, with its letters in white as aulama.org sets them on dark pictures.
-    wide = 384
-    left, high = 640 - wide / 2, 70
-    body.append('<circle class="pulse" cx="%g" cy="%g" r="74" fill="url(#glow)"/>' % (left + wide * 0.116, high + wide * 0.104))
-    body.append('<text class="h" x="640" y="232" font-size="58" fill="#fff" text-anchor="middle" filter="url(#t)">%s</text>' % esc(words["title"]))
-    body.append('<text class="h" x="640" y="282" font-size="25" fill="#ffe1ef" text-anchor="middle" filter="url(#t)">%s</text>' % esc(words["line"]))
-    body.append(petals(rng, 18, w, h, (0.8, 1.5)))
-    # Last, so the petals fall behind it.
-    body.append('<g class="bob"><g filter="url(#t)">%s</g></g>' % inline("aulama-logo.svg", left, high, wide, "au").replace("url(#au-word)", "#fff"))
-    body.append("</g>")
-    css = """
-.bob{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
-.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.25);opacity:.6}}
-"""
-    document("farewell.svg", w, h, "".join(body), css, text, words["title"] + COMMA + words["line"])
-
-# ---- the language switch at the top of each page: two halves of one pill, the page's own language filled in
-
-def switch():
-    halves = [("zh", "中文", 112, "left"), ("en", "English", 132, "right")]
-    for code, words, w, side in halves:
-        for on in (True, False):
-            h, r = 44, 22
-            edge = ('M%d 0H%dV%dH%dA%d %d 0 0 1 %d 0Z' % (r, w, h, r, r, r, r) if side == "left"
-                    else 'M0 0H%dA%d %d 0 0 1 %d %dH0Z' % (w - r, r, r, w - r, h))
-            body = ['<defs><linearGradient id="ink" x1="0" x2="1"><stop offset="0" stop-color="#ff5c9e"/><stop offset=".55" stop-color="#8a6cff"/><stop offset="1" stop-color="#2f86ff"/></linearGradient>'
-                    '<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-                    '<clipPath id="shape"><path d="%s"/></clipPath></defs>' % edge]
-            if on:
-                body.append('<path d="%s" fill="url(#ink)"/>' % edge)
-                body.append('<g clip-path="url(#shape)"><path class="glint" d="M-60 0h34l-22 %dh-34z" fill="url(#shine)"/></g>' % h)
-            else:
-                # the outline is drawn twice as wide and clipped to the shape, so it shows evenly inside every edge
-                body.append('<path d="%s" fill="#fff" fill-opacity=".94"/><path d="%s" fill="none" stroke="#c9d3e3" stroke-width="3" clip-path="url(#shape)"/>' % (edge, edge))
-            body.append('<text class="%s" x="%.1f" y="29" font-size="18" fill="%s" text-anchor="middle">%s</text>'
-                        % ("h" if code == "zh" else "f", w / 2 + (3 if side == "left" else -3), "#fff" if on else NAVY, esc(words)))
-            css = ".glint{animation:glint 5s ease-in-out 1s infinite}@keyframes glint{0%%,60%%{transform:translateX(0)}100%%{transform:translateX(%dpx)}}" % (w + 80)
-            document("lang-%s-%s.svg" % (code, "on" if on else "off"), w, h, "".join(body), css if on else "", words, words)
-
-header()
-for key, words in DATA["titles"].items(): title(key, words)
-numbers()
-for k, p in enumerate(DATA["repos"]): repo_card(p, k)
+for p in DATA["repos"]:
+    repo_card(p)
 timeline()
 if LOCALE == "zh":
-    stack()  # the tools have the same names in every language
-    switch()
-farewell()
+    stack()

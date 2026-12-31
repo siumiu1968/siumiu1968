@@ -1,46 +1,85 @@
 {
   "name": "siumiu1968",
-  "kicker": "AULAMA  ·  APPS & EVERYDAY TOOLS",
-  "typing": [
-    "I build apps I use every day",
-    "From bus arrivals to anime on TV",
-    "I design the UI and run the servers",
-    "I also build tools for my Mac"
-  ],
-  "platforms": [
-    "Web",
-    "Android",
-    "Android TV",
-    "macOS"
-  ],
-  "orbit": [
-    [
-      "anime",
-      "androidtv",
-      "chat",
-      "translate",
-      "transcomic"
-    ],
-    [
-      "bus",
-      "tv",
-      "tvplus",
-      "vpn",
-      "stock"
-    ]
-  ],
-  "numbers": [
+  "products": [
     {
-      "value": "10",
-      "label": "product demos"
+      "id": "anime",
+      "name": "Aulama Anime",
+      "icon": "anime.png",
+      "platforms": "Web · Android · macOS",
+      "text": "Weekly releases, watch history and intro skipping",
+      "url": "https://aulama.org/products/aulama-anime/"
     },
     {
-      "value": "8",
-      "label": "featured projects"
+      "id": "androidtv",
+      "name": "Aulama Anime TV",
+      "icon": "androidtv.png",
+      "platforms": "Android TV · Google TV",
+      "text": "Remote navigation and synced watch progress",
+      "url": "https://github.com/siumiu1968/AulamaAnime_TV"
     },
     {
-      "value": "2",
-      "label": "profile languages"
+      "id": "chat",
+      "name": "Aulama Chat",
+      "icon": "chat.png",
+      "platforms": "Web · Android",
+      "text": "Switch AI models, analyse files and talk by voice",
+      "url": "https://aulama.org/products/aulama-chat/"
+    },
+    {
+      "id": "translate",
+      "name": "Aulama Translate",
+      "icon": "translate.png",
+      "platforms": "Web",
+      "text": "Translate text, photos and live speech",
+      "url": "https://aulama.org/products/aulama-translate/"
+    },
+    {
+      "id": "transcomic",
+      "name": "TransComic",
+      "icon": "transcomic.png",
+      "platforms": "Web · Android",
+      "text": "Comic translation with an original text view",
+      "url": "https://github.com/siumiu1968/transcomic"
+    },
+    {
+      "id": "bus",
+      "name": "Aulama Bus",
+      "icon": "bus.png",
+      "platforms": "Web · Android",
+      "text": "Hong Kong transit arrivals and departure alerts",
+      "url": "https://aulama.org/products/bus-intelligence/"
+    },
+    {
+      "id": "tv",
+      "name": "Aulama TV",
+      "icon": "tv.png",
+      "platforms": "Web · Android · Android TV",
+      "text": "Live channels, favourites and programme guides",
+      "url": "https://aulama.org/products/aulama-tv/"
+    },
+    {
+      "id": "tvplus",
+      "name": "Aulama TV+",
+      "icon": "tvplus.png",
+      "platforms": "Web · Android · Android TV",
+      "text": "Films and series with cross-device playback",
+      "url": "https://aulama.org/products/tv-plus/"
+    },
+    {
+      "id": "vpn",
+      "name": "Aulama VPN",
+      "icon": "vpn.svg",
+      "platforms": "Web · Android · Invite only",
+      "text": "Connection setup, daily usage and devices",
+      "url": "https://aulama.org/products/aulama-vpn/"
+    },
+    {
+      "id": "stock",
+      "name": "Aulama Stock",
+      "icon": "stock.png",
+      "platforms": "Web · Invite only",
+      "text": "Hong Kong and US charts, volume and news",
+      "url": "https://aulama.org/products/aulama-stock/"
     }
   ],
   "repos": [
@@ -48,7 +87,6 @@
       "id": "aniluma4k",
       "name": "AniLuma4K",
       "draw": "aniluma",
-      "accent": "#8f7cff",
       "language": "JavaScript",
       "where": "WebGPU · Android TV",
       "text": "Upscale anime with adaptive HDR on the web\nor play it in 4K locally on Android TV.",
@@ -59,7 +97,6 @@
       "id": "lidpulse",
       "name": "LidPulse",
       "icon": "lidpulse.png",
-      "accent": "#ff8a5c",
       "language": "Swift",
       "where": "macOS",
       "text": "Adjust the lid logo on supported MacBook Pro\nmodels or use it to show an AI task’s status.",
@@ -70,7 +107,6 @@
       "id": "codex-accounts",
       "name": "Codex Accounts",
       "icon": "codex.png",
-      "accent": "#5ad1a0",
       "language": "Swift",
       "where": "macOS",
       "text": "Switch Codex accounts on Mac, check usage\nand continue conversations across accounts.",
@@ -81,7 +117,6 @@
       "id": "anime-tv",
       "name": "Aulama Anime TV",
       "icon": "androidtv.png",
-      "accent": "#7c8cff",
       "language": "Kotlin",
       "where": "Android TV · Google TV",
       "text": "Browse by genre or weekly schedule, then\nresume an episode from your watch history.",
@@ -92,7 +127,6 @@
       "id": "aulama-tv",
       "name": "Aulama TV",
       "icon": "tv.png",
-      "accent": "#5aa0ff",
       "language": "Kotlin",
       "where": "Android TV · Android",
       "text": "Keep favourite channels together and use the\nremote to switch channels or see what’s next.",
@@ -103,7 +137,6 @@
       "id": "transcomic",
       "name": "TransComic",
       "icon": "transcomic.png",
-      "accent": "#ffcb36",
       "language": "TypeScript",
       "where": "Web · Android",
       "text": "Detect text with OCR, put translations back\ninto panels and compare both editions.",
@@ -238,100 +271,6 @@
           "icon": "detector.svg"
         }
       ]
-    }
-  ],
-  "speaker": "siumiu1968",
-  "titles": {
-    "products": "Aulama Products",
-    "repos": "Open Source",
-    "year": "Project Timeline",
-    "stack": "Toolbox",
-    "contact": "Get in Touch"
-  },
-  "farewell": {
-    "title": "Thanks for visiting",
-    "line": "Come see my work at aulama.org"
-  },
-  "products": [
-    {
-      "id": "anime",
-      "name": "Aulama Anime",
-      "icon": "anime.png",
-      "platforms": "Web · Android · macOS",
-      "text": "Resume an episode and skip the intro or credits.",
-      "url": "https://aulama.org/products/aulama-anime/"
-    },
-    {
-      "id": "androidtv",
-      "name": "Aulama Anime TV",
-      "icon": "androidtv.png",
-      "platforms": "Android TV · Google TV",
-      "text": "Find a series, check its schedule and resume with the remote.",
-      "url": "https://github.com/siumiu1968/AulamaAnime_TV"
-    },
-    {
-      "id": "chat",
-      "name": "Aulama Chat",
-      "icon": "chat.png",
-      "platforms": "Web · Android",
-      "text": "Choose a model and ask questions about project files.",
-      "url": "https://aulama.org/products/aulama-chat/"
-    },
-    {
-      "id": "translate",
-      "name": "Aulama Translate",
-      "icon": "translate.png",
-      "platforms": "Web",
-      "text": "Translate text, images or a live conversation.",
-      "url": "https://aulama.org/products/aulama-translate/"
-    },
-    {
-      "id": "transcomic",
-      "name": "TransComic",
-      "icon": "transcomic.png",
-      "platforms": "Web · Android",
-      "text": "Translate comic panels and compare them with the original.",
-      "url": "https://github.com/siumiu1968/transcomic"
-    },
-    {
-      "id": "bus",
-      "name": "Aulama Bus",
-      "icon": "bus.png",
-      "platforms": "Web · Android",
-      "text": "Check bus, minibus and MTR arrivals before heading out.",
-      "url": "https://aulama.org/products/bus-intelligence/"
-    },
-    {
-      "id": "tv",
-      "name": "Aulama TV",
-      "icon": "tv.png",
-      "platforms": "Web · Android · Android TV",
-      "text": "Find live channels, save favourites and check what’s on.",
-      "url": "https://aulama.org/products/aulama-tv/"
-    },
-    {
-      "id": "tvplus",
-      "name": "Aulama TV+",
-      "icon": "tvplus.png",
-      "platforms": "Web · Android · Android TV",
-      "text": "Save films and series, then keep watching on another device.",
-      "url": "https://aulama.org/products/tv-plus/"
-    },
-    {
-      "id": "vpn",
-      "name": "Aulama VPN",
-      "icon": "vpn.svg",
-      "platforms": "Web · Invite only",
-      "text": "Review daily traffic, subscriptions and connected devices.",
-      "url": "https://aulama.org/products/aulama-vpn/"
-    },
-    {
-      "id": "stock",
-      "name": "Aulama Stock",
-      "icon": "stock.png",
-      "platforms": "Web · Invite only",
-      "text": "Explore Hong Kong and US stocks, charts, volume and news.",
-      "url": "https://aulama.org/products/aulama-stock/"
     }
   ]
 }
